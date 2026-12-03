@@ -1,0 +1,81 @@
+{
+  "magic": "E!vIA5L86J2I",
+  "timestamp": "2026-12-03T22:35:37.924894+00:00",
+  "repo": "intarchboard/draft-iab-pqws-report",
+  "labels": [
+    {
+      "name": "bug",
+      "description": "Something isn't working",
+      "color": "d73a4a"
+    },
+    {
+      "name": "documentation",
+      "description": "Improvements or additions to documentation",
+      "color": "0075ca"
+    },
+    {
+      "name": "duplicate",
+      "description": "This issue or pull request already exists",
+      "color": "cfd3d7"
+    },
+    {
+      "name": "enhancement",
+      "description": "New feature or request",
+      "color": "a2eeef"
+    },
+    {
+      "name": "good first issue",
+      "description": "Good for newcomers",
+      "color": "7057ff"
+    },
+    {
+      "name": "help wanted",
+      "description": "Extra attention is needed",
+      "color": "008672"
+    },
+    {
+      "name": "invalid",
+      "description": "This doesn't seem right",
+      "color": "e4e669"
+    },
+    {
+      "name": "question",
+      "description": "Further information is requested",
+      "color": "d876e3"
+    },
+    {
+      "name": "wontfix",
+      "description": "This will not be worked on",
+      "color": "ffffff"
+    }
+  ],
+  "issues": [],
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOWDqB-88AAAABT9mZ8A",
+      "title": "Add the workshop report draft",
+      "url": "https://github.com/intarchboard/draft-iab-pqws-report/pull/1",
+      "state": "OPEN",
+      "author": "grittygrease",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Adds draft-iab-pqws-report, the report from the IAB workshop on accelerating the deployment of post-quantum authentication, and sets up the repository with i-d-template.\n\nThe list of workshop attendees and the IAB members at the time of approval are still to be filled in.\n",
+      "createdAt": "2026-12-03T20:44:15Z",
+      "updatedAt": "2026-12-03T20:44:15Z",
+      "baseRepository": "intarchboard/draft-iab-pqws-report",
+      "baseRefName": "main",
+      "baseRefOid": "1fd1f22d7bb5cbf03b80ddf4316b9c2812963e06",
+      "headRepository": "intarchboard/draft-iab-pqws-report",
+      "headRefName": "report-draft",
+      "headRefOid": "b1e6b47d5cd1d6197e0662f1ccbfd24066b4a054",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    }
+  ]
+}
