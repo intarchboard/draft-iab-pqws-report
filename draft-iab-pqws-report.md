@@ -42,6 +42,7 @@ informative:
   RFC9147:
   RFC9126:
   RFC9440:
+  RFC9261:
   I-D.ietf-plants-merkle-tree-certs-07:
   FIPS204:
     title: "Module-Lattice-Based Digital Signature Standard"
@@ -455,7 +456,7 @@ accounts from people who had tried, measured, purchased, planned, or
 operated some part of that transition. Most of what they described
 concerned deployment and operations rather than the specifications
 themselves. Among the exceptions that concerned a specification, a
-panelist knew of no enrolment protocol that returns a second
+panelist knew of no enrollment protocol that returns a second
 certificate for the same request at a later time, which Merkle Tree
 Certificates with landmarks need ({{area-mtc}}), and {{RFC9881}} allows
 three ML-DSA private-key formats, a choice that some participants
@@ -491,7 +492,7 @@ using link certificates, in which the old root and the new root sign
 each other, for about 20 years and that some clients still did not
 implement them. Others described roots that devices must still use to
 verify firmware about 20 to 30 years after installation ({{roots}}).
-David Benjamin of Chrome's paper argues that a migration does not offer any post-quantum security until
+A paper by David Benjamin of Chrome argues that a migration does not offer any post-quantum security until
 clients stop accepting classical roots {{PAPER-S46}}, and participants
 warned that a verifier trusting both classical and post-quantum roots
 remains open to downgrade by an attacker able to forge classical
@@ -643,12 +644,11 @@ Landmark and standalone certificate
   carries the full signature and is the fallback when the relying party
   has no usable landmark.
 
-Enrolment protocols
+Enrollment protocols
 : The protocols through which a subscriber obtains a certificate from a
   CA, such as the Automatic Certificate Management Environment (ACME)
   {{RFC8555}} on the web and, in enterprise and device deployments,
-  enrolment over Secure Transport (EST) {{RFC7030}}, the Simple
-  Certificate enrolment Protocol (SCEP) {{RFC8894}}, and the
+  Enrollment over Secure Transport (EST) {{RFC7030}}, the Simple Certificate Enrolment Protocol (SCEP) {{RFC8894}}, and the
   Certificate Management Protocol (CMP) {{RFC9810}}.
 
 Merkle Tree Ladder (MTL)
@@ -726,15 +726,12 @@ In a handshake, larger certificates and signatures mean more packets.
 Participants explained that a first flight of handshake messages larger
 than TCP's initial congestion window costs a round trip, and that the
 more data a flight carries, the more it is exposed to loss.
-While for some participants' deployments additional round-trips were not a
-primary concern, key and certificate size generally, and handshake round-trips
-specifically were a common recurring theme throughout the workshop. Asked about
+While for some participants' deployments additional round trips were not a primary concern, key and certificate size generally, and handshake round trips specifically, were a common recurring theme throughout the workshop. Asked about
 middleboxes that may fail even when the client and server work, one
 participant replied that the network is out to get you, and listed where
 else such size limits apply: maximum segment size clamping, DNS message
 sizes, network-access authentication, low-power radios, and stateless
-first flights. One specific example are the Client-Cert and Client-Cert-Chain
-HTTP headers defined in {{RFC9440}} which run into a problem when web servers
+first flights. One specific example is the Client-Cert and Client-Cert-Chain HTTP headers defined in {{RFC9440}}, which run into a problem when web servers
 commonly limit HTTP headers to 8 KiB.
 A paper by Tirumaleswar Reddy.K of Nokia and Hannes
 Tschofenig of the University of the Bundeswehr Munich adds a case in
@@ -780,12 +777,9 @@ At the time of the workshop, identity deployments that could not depart
 from published specifications were waiting for post-quantum support in
 JSON Object Signing and Encryption (JOSE), OAuth, and the OpenID
 conformance suites ({{area-identity}}). Some arguments have been made that
-the typical 15-minute lifetime of authentication tokens make them a
-less-urgent priority for PQ migration, but one participant called the short
+the typical 15-minute lifetime of authentication tokens makes them a less urgent priority for post-quantum migration, but one participant called the short
 lifetime of a token a distraction: what matters is how long the signing
-key is used and how long verifiers accept signatures from it; an analogous
-observation to the one made for WebPKI in {{PAPER-S46}} that a verifier only
-gains PQ-security once it no longer trusts any classical trust anchors.
+key is used and how long verifiers accept signatures from it, an observation analogous to the one made for the Web PKI in {{PAPER-S46}} that a verifier only gains post-quantum security once it no longer trusts any classical trust anchors.
 
 ### Devices and Archives {#stops-devices}
 
@@ -810,7 +804,7 @@ milliseconds, or about 8% of the ML-DSA-65 call {{PAPER-S38}}: the
 paired median difference was +1.2 milliseconds, with a 95% confidence
 interval of -1.5 to +4.9 milliseconds {{ALEUTIAN-SLIDES}}.
 
-### Validation, Interfaces, Formats, and Marketing {#stops-validation}
+### Validation, Interfaces, and Formats {#stops-validation}
 
 Participants put FIPS 140-3 validation at about two years on average
 from laboratory work to a CMVP certificate, so a product meant for a
@@ -822,13 +816,10 @@ decades-long roots. Some wanted smaller SLH-DSA parameter sets because
 this stateless scheme avoids the state problem ({{area-code}}).
 
 Despite documents such as {{RFC9794}} helping to standardize terminology,
-vendors' marketing materials continue to perpetuate confusion by using inconsistent
-terminology meant to favor their products' PQ posture.
+vendors' marketing materials continue to perpetuate confusion by using inconsistent terminology.
 On Day 2, one participant said that one HSM vendor uses the term "quantum-ready"
 for a product that offers post-quantum services externally and
-"quantum-secure" for one that is post-quantum throughout its stack, especially
-for internal security mechanisms. The result is "marketing by obscurity",
-and that additional terminology drafts could help. In
+"quantum-secure" for one that is post-quantum throughout its stack, especially for internal security mechanisms, that when every vendor defines such words to fit its own product the result is "marketing by obscurity", and that a terminology draft could help. In
 the Day 2 wrap-up, a participant asked what it means for an HSM to be
 ready for post-quantum cryptography and was not sure which organization,
 if any, the question belonged to.
@@ -851,11 +842,9 @@ Gray said that in one instance where Entrust's TLS stack did not support ML-DSA,
 Entrust implemented post-quantum client authentication in the application layer
 carried over classical TLS, at a cost in identity and key-management
 complexity. Asked what was given up and whether the design was written
-down, Gray said a channel-binding-style policy checks that the names
-match, and is written down only in the product.
+down, Gray said a channel-binding-style policy checks that the names match, and that the design uses no exported authenticators and is written down only in the product.
 Gray said the workaround was not what Entrust had wanted.
-There were discussions around why the exported authenticator mechanism defined in
-TLS 1.3 is not used for cases like this, with several participants expressing
+There were discussions around why the exported authenticator mechanism for TLS {{RFC9261}} is not used for cases like this, with several participants expressing
 opinions that this mechanism forwards complex authentication and identity handling
 to application developers who often do not understand the implications.
 
@@ -863,17 +852,14 @@ to application developers who often do not understand the implications.
 
 Artificial intelligence (AI) coding agents came up on both days as an
 unexpected cause of divergence between implementations. Participants
-said that an agent tends to re-implement cryptography where it should
-select, import, and use a reputable library instead.
-This works against crypto agility, the ability to
+said that an agent tends to re-implement cryptography where it should call a library, which works against crypto agility, the ability to
 change algorithms later. They suggested scanning pull requests for ad
 hoc cryptography, centralizing cryptographic interfaces, and putting
 rules into the coding agents. They also wanted guidance that an agent
 could find and read, and named the Post-Quantum Use In Protocols (PQUIP)
 working group as the existing IETF venue for implementation guidance.
 One participant cautioned that an agent goes to whichever source ranks
-best in search. Participants wondered whether this is a problem that could
-be raised to frontier model vendors as a candidate for guardrails.
+best in search. Participants wondered whether this was a problem that could be raised with frontier model vendors as a candidate for guardrails.
 
 ## Roots and Verifiers First {#roots}
 
@@ -890,10 +876,7 @@ can hold classical and post-quantum certificates and give each client
 the one it understands. Firmware, cards, and documents give the signer
 no such choice. Even in the Node.js package manager ecosystem, which
 represents a relatively easy-to-update environment, npm's paper says the
-registry would probably wait at least 12 months after publishing post-quantum
-capable npm clients for these clients to reach critical adoption rates before
-it begins offering post-quantum signed packages {{PAPER-S15}}, and D-Trust
-put reader PKIs and backends ahead of identity cards in its migration
+registry would probably wait at least 12 months after publishing post-quantum-capable npm clients for people to adopt them before it begins offering post-quantum signed packages {{PAPER-S15}}. D-Trust put reader PKIs and backends ahead of identity cards in its migration
 order {{DTRUST-SLIDES}}.
 
 The previous algorithm transition is still incomplete. One participant
@@ -901,7 +884,7 @@ said Let's Encrypt still issues certificates for RSA keys from its RSA
 hierarchy and certificates for ECDSA keys from its ECDSA hierarchy,
 because some clients cannot validate ECDSA. Issuing certificates for RSA
 keys from its ECDSA hierarchy, the same participant said, "would break
-more than 1% of our customers"; a breakage rate that is generally considered
+more than 1% of our customers," a breakage rate that is generally considered
 unacceptable.
 
 ### Root Rollover {#roots-rollover}
@@ -931,8 +914,7 @@ s2n-tls, and nginx (using OpenSSL) each chose a chain by the public key
 of the leaf certificate and did not honor the signature algorithms the
 client advertised for the certificates above it, so a client that
 advertised only ECDSA could be sent a post-quantum intermediate
-{{PAPER-S23}} ({{area-enterprise}}), indicating that cross-signing is not
-a reliable migration mechanism for TLS.
+{{PAPER-S23}} ({{area-enterprise}}), indicating that cross-signing was not a reliable migration mechanism for TLS in those tests.
 
 ### Long-Lived Devices {#roots-devices}
 
@@ -960,10 +942,10 @@ traffic as cleartext while protecting upgraded segments against
 downgrade. Participants also debated whether state services still
 reached over TLS 1.0 and 1.1 could require newer protocols without
 cutting off users whose clients cannot be upgraded ({{area-web}}).
-This general paradigm of allowing legacy vulnerable devices to continue
+This general paradigm of allowing vulnerable legacy devices to continue
 operating and being served content in a sandbox where their compromise
 cannot harm either server infrastructure or upgraded devices is
-desirable but often highly difficult to achieve robustly {{PAPER-S17}}.
+desirable but often highly difficult to achieve.
 
 ### Definition of Done {#roots-done}
 
@@ -973,8 +955,7 @@ and post-quantum roots is still open to downgrade by an attacker able to
 forge classical signatures. Participants proposed using both classical
 and post-quantum signatures for a time, distributing verification policy
 over a fast channel whose mechanism they left open, and then making
-post-quantum verification authoritative. They also considered retiring
-or blocking old clients outright in an emergency.
+post-quantum verification authoritative. They also considered retiring old clients outright in an emergency.
 
 Benjamin's paper states the goal: an active attacker with a quantum
 computer must not be able to intercept connections between updated
@@ -1056,8 +1037,7 @@ and SMIME (LAMPS) and PLANTS working groups {{ANNOUNCE}}
 ({{area-enterprise}}, {{area-mtc}}). Participants reported that the
 Domain Name System Operations (DNSOP) working group had held its first
 interim meeting on post-quantum DNSSEC ({{area-network}}), and named
-PQUIP as the existing venue for implementation guidance.
-A participant asked about KEM-based authentication
+PQUIP as the existing venue for implementation guidance ({{stops-agents}}). A participant asked about KEM-based authentication
 in TLS, Internet Protocol Security (IPsec), and Lightweight
 Authenticated Key Exchange (LAKE), with KEM-based authentication also
 under consideration for Secure Shell (SSH) ({{fit-kem}}), and
@@ -1074,12 +1054,9 @@ that each CA maintains, an inclusion proof in each certificate, and log
 information predistributed to relying parties through an update channel
 {{I-D.ietf-plants-merkle-tree-certs-07}}. One CA signature covers a
 batch of certificates, and a relying party that already holds a recent
-landmark can accept a certificate without any signatures. As evidence for
-the need of MTC, Benjamin estimated that with a straight deployment of ML-DSA
-into the existing WebPKI, Certificate Transparency logs would grow about tenfold,
-but shrink to about one tenth of their current size with MTCs.
+landmark can accept a certificate without that signature. Benjamin estimated that Certificate Transparency logs would grow about tenfold with conventional ML-DSA certificates and shrink to about one tenth of their current size with MTCs.
 
-Aaron Gable of Let's Encrypt said Internet scale deployment is manageable: the design needs few
+Aaron Gable of Let's Encrypt said Internet-scale deployment is manageable: the design needs few
 signatures per second, cheap hashes, and tens of gigabytes of storage
 per day. The log, though, needs a single writer holding a tight lock,
 because replicas and automatic restarts can sign two conflicting tree
@@ -1087,8 +1064,7 @@ heads and end the log, and Gable said linear tree state conflicts with
 many modern deployment practices. No library yet assembled the MTC
 signature block. Participants found few HSMs that sign ML-DSA, fewer
 still with the FIPS approval that private-PKI audits may require. A
-panelist knew of no enrolment protocol in which one request yields a
-second, independent certificate hours later, as landmarks require, and
+panelist knew of no enrollment protocol in which one request yields a second, smaller certificate hours later, as landmarks require, and
 Benjamin described the pipeline that must carry more than one
 certificate from the CA through ACME clients and serving software into
 TLS libraries as under-invested ({{area-mtc}}).
@@ -1103,16 +1079,12 @@ Ericsson's paper says the company would consider MTCs only if they
 become broadly available and the performance of conventional ML-DSA
 certificates proves problematic {{PAPER-S45}}. Browsers reuse landmarks
 across many connections, Dukhovni said, adding that MTC is unnecessary
-when neither landmark optimization nor transparency is needed. Gable
-said a factory could produce devices in batches by signing about 100,000
-device certificates in one tree, declare a landmark, and give it to the
-relying party. But other participants expressed that their factory setting
-is the extremely unfriendly to batching since devices requiring on-board
+when neither landmark optimization nor transparency is needed. Gable said a factory could sign about 100,000 device certificates in one tree, declare a landmark, and give it to the
+relying party. But other participants said that their factory setting is extremely unfriendly to batching since devices requiring on-board
 private key generation only get milliseconds of connectivity to the
-manufacturing infrastructure during which ta receive their certificate
+manufacturing infrastructure during which to receive their certificate
 and cannot afford to wait for batching. This illustrates that where
-MTCs are and are not suitable is an open problem, with
-For records checked individually, Aleutian AI's paper rejects tree signing because
+MTCs are and are not suitable is an open problem. For records checked individually, Aleutian AI's paper rejects tree signing because
 each check would need a record and an inclusion proof tied to a signed
 root {{PAPER-S38}}.
 
@@ -1162,8 +1134,7 @@ messages under one key version, since each record now costs one call
 ### Composites {#fit-composites}
 
 Composites make the opposite move, buying two signatures as insurance
-against one component failing. Participants described them as the answer
-to uncertain amounts of trust of the new cryptography, where other hybrids aim at a
+against one component failing. Participants described them as the answer to distrust of the new cryptography, where other hybrids aim at a
 smoother transition. A participant asked whether a PKI could fall back
 to classical cryptography if the post-quantum half broke, and if it
 could not, why it would keep a composite after a quantum computer broke
@@ -1183,7 +1154,7 @@ known-broken keys might be the practical window.
 In a public PKI, where relying parties, CAs, and subjects are distinct,
 a participant considered a different failure likelier: a wrong judgment
 about whom to trust, for which there is no hybrid remedy unless two CAs
-attest to the same thing, as for example with co-signed MTCs.
+attest to the same thing.
 Ericsson's paper objects that composites "move
 complexity from the protocol layer into the PKI" {{PAPER-S45}}. Mattsson
 said that Ericsson had been offered two vendors' implementations that
@@ -1205,7 +1176,7 @@ guidance in others. Asked on Day 1 whether any rule required hybrids or
 forbade them, participants answered that no regulation clearly mandated
 either and that even the United States position was unclear. They
 described European rules under which a combination must be as strong as
-its strongest component, a requirement that even some composites do not meet.
+its strongest component, a requirement some composites do not meet.
 Under those rules, deprecating one component may invalidate the
 composite. On Day 2 the question was put directly: what does the
 European Union's Agreed Cryptographic Mechanisms (ACM) text require when
@@ -1388,11 +1359,8 @@ vectors, and a shadow period before producers switch encodings
 {{PAPER-S38}}.
 
 Participants reported that AI coding agents worsened divergence by
-writing ad-hoc implementations of standardized cryptography instead of calling libraries.
-The primary concerns are that this leads to lack of future cryptographic agility,
-and that ad-doc implementations, even if produced by a top-tier coding agent
-will likely lack the side-channel protections of a rigorously-developed
-implementation. They wanted
+writing ad hoc cryptography instead of calling libraries.
+The primary concerns were that this would lead to a lack of future cryptographic agility, and that ad hoc implementations, even if produced by a top-tier coding agent, would likely lack the side-channel protections of a rigorously developed implementation. They wanted
 pull-request scanning alongside guidance that coding agents could read.
 Citing the move from SHA-1 to SHA-2, participants suggested that
 migration guidance in general state what a system that wants to
@@ -1479,8 +1447,7 @@ to such a device later, under a classical signature, can be forged, and
 that one forged root unlocks a fleet. Crypto4A's paper identifies
 offline verification needs when devices cannot reach certificate-status
 or trust services {{PAPER-S11}}, and Siemens's slides describe isolated
-networks and state a requirement for hash-then-sign modes for PQ signature
-algorithms {{SIEMENS-SLIDES}}.
+networks and state a requirement for hash-then-sign modes for post-quantum signature algorithms {{SIEMENS-SLIDES}}.
 
 Retiring classical roots risks leaving older verifiers unable to verify,
 while keeping them preserves a downgrade path for an attacker able to
@@ -1611,24 +1578,20 @@ because concurrent writers could sign conflicting root hashes. TrustAsia's Zoey 
 sought mirror synchronization guidance, and Gable reported missing
 monitoring tools for private MTC deployments.
 
-Enrolment protocols usually assume one request produces one
+Enrollment protocols usually assume one request produces one
 certificate, but a second, smaller certificate can be produced hours
-later using a landmark. A panelist knew of no enrolment protocol that
-handled that sequence; ACME can tell a client to try later but does not
+later using a landmark. A panelist knew of no enrollment protocol that
+handled that sequence: ACME can tell a client to try later but does not
 handle more than one certificate. The panelist added that batching may
 make issuance take about 1.2 seconds instead of 0.4, which breaks
 one-second timeouts. When a participant said SCEP remained a common
-enterprise enrolment path, the reply was that SCEP cannot easily move to
-post-quantum algorithms because its encryption assumes RSA keys. David
+enterprise enrollment path, the reply was that SCEP cannot move to post-quantum algorithms because its encryption assumes RSA keys. David
 Benjamin described delivery of more than one certificate
-through CA enrolment, ACME clients, configuration layers, serving software, and TLS
+through CA enrollment, ACME clients, configuration layers, serving software, and TLS
 libraries, a pipeline he called under-invested.
 
 The panel clarified that the log holds the full to-be-signed certificate
-data with each public key replaced by its hash. While that is convenient for
-size of the log, it does remove some of the auditability properties of the
-current Certificate Transparency ecosystem, such as allowing researchers
-to search the log for weak keys. Gable later said a private MTC CA should
+data with each public key replaced by its hash, so a hash identifies an unrecognized key but a check for weak keys needs the full key. Gable later said a private MTC CA should
 probably keep full public keys for at least the lifetime of the system.
 
 To deliver the landmarks needed for smaller certificates, a panelist
@@ -1662,7 +1625,7 @@ WebTrust lists four allowed algorithms, none of them post-quantum.
 - A panelist expected deployments seeking transparency or reduced HSM
   work to use mostly standalone certificates without depending on
   landmark delivery.
-- A panelist knew of no enrolment protocol that handled one request
+- A panelist knew of no enrollment protocol that handled one request
   yielding a standalone certificate and a later, smaller
   landmark-relative certificate.
 - Dukhovni noted that landmarks help where a relying party such as a
@@ -1689,13 +1652,13 @@ stop trusting classical CAs while those servers retained their existing
 authentication weakness.
 
 Mozilla's Dennis Jackson presented an early-stage proposal for TLS that
-would allow for 0 Round Trip handshake. This preflight proposal uses a
+would allow zero round-trip (0-RTT) connections on a client's very first contact with a server. This preflight proposal uses a
 DNS-published short-lived KEM public key and its MTC to authenticate the
 server implicitly through KEM decapsulation, omitting Certificate and
 CertificateVerify messages and allowing early data without making DNS an
 authentication dependency {{PAPER-S47}}.
 
-Jackson said the CA-based migration plan protects a site only
+Jackson said Benjamin's CA-based migration plan protects a site only
 once every client removes classical CAs, and costs servers about 5 KB
 more per chain, which makes it hard to sell at the start. Benjamin
 estimated that Certificate Transparency logs would grow about tenfold
@@ -1712,8 +1675,7 @@ participant added that an HTTPS URL means the same thing whether a
 low-value site or a bank is behind it, so a client can have only one
 HTTPS policy for both.
 
-Jackson favored PQ-HSTS over opt-out certificates, a proposal where
-a server-declared commitment to post-quantum
+Jackson favored PQ-HSTS, a server-declared commitment to post-quantum
 authentication patterned after HTTP Strict Transport Security, so that
 an operator could finish its own transition without waiting for
 browsers. Benjamin replied that deploying PQ-HSTS starts a time bomb
@@ -1728,11 +1690,9 @@ For state services still reached through TLS 1.0 and 1.1 clients, which
 {{RFC8996}} deprecates, one participant proposed bundling the
 post-quantum requirement with the upgrade to TLS 1.2 or 1.3 to get it
 funded. Another participant challenged cutting off the citizens who use
-those clients, and called the burden of removing internet-based services
+those clients, and called the burden of removing Internet-based services
 for people not wealthy enough to afford up-to-date devices and forcing them
-to use phone-in or in-person service "a time tax". Solutions discussed
-ranged from cutting those clients off to funding their upgrade through
-the post-quantum mandate.
+to use phone-in or in-person service "a time tax."
 
 - Benjamin's paper argues that a client is protected only when it stops
   accepting classical CAs, whatever servers have deployed {{PAPER-S46}}.
@@ -1746,6 +1706,10 @@ the post-quantum mandate.
 - Issuing a seven-day credential from a CA, a participant warned, puts
   domain validation and the CA into weekly renewals, where a failure
   over a three-day weekend risks an outage.
+- A participant asked what state services should do for citizens whose
+  devices still use TLS 1.0 and 1.1. The answers ranged from cutting
+  those clients off to funding their upgrade through the post-quantum
+  mandate.
 
 ## Enterprise PKI and Root Migration {#area-enterprise}
 
@@ -1781,7 +1745,7 @@ unless the credential can later be replaced, so for equipment with a
 service life of ten or fifteen years decisions made on the production
 line today can determine which devices can take part in a later
 migration. The second is the trust anchor. The operator and the device
-each have to trust the other side's post-quantum CA: enrolment fails
+each have to trust the other side's post-quantum CA: enrollment fails
 when one side presents a certificate chain the other does not yet
 recognize, and some constrained devices cannot update their trust anchor
 at all.
@@ -1843,16 +1807,14 @@ reusing a leaf, is less of an emergency than with LMS alone: "You don't
 need to panic this morning. You can panic next week."
 
 Drawing on conversations with banks, a participant asked about
-conventional ML-DSA certificates in the browser root store alongside
-MTCs. Another participant noted that a bank running its own
+conventional ML-DSA certificates in the browser root store alongside MTCs. David Benjamin asked which serving infrastructure would break, and the participant planned to return with specifics on which infrastructure the banks meant. Another participant noted that a bank running its own
 PKI installs its own anchor and expects no Certificate Transparency, so
 the question splits into whether validation software will accept the
 bank's own certificates and what the bank can buy. The question bears on
 the private-PKI gaps also noted in {{area-mtc}}.
 
 John Mattsson estimated that a mutually authenticated ML-DSA and ML-KEM
-exchange on a constrained radio requires a minimum of about 6,400 bytes.
-With KEM-based authentication and
+exchange on a constrained radio requires a minimum of about 6,400 bytes, without stating parameter sets. With KEM-based authentication and
 FN-DSA, his estimate was about 3,000 bytes, still too much for networks
 that may transmit only a few hundred bytes per hour.
 
@@ -1970,7 +1932,7 @@ an IAB position.
    Certificates (MTCs), which are smaller than standalone MTCs, depend
    on relying parties receiving recent landmarks. Participants
    identified unfinished work on single-writer logs, mirrors, landmark
-   distribution, enrolment for a second certificate, and monitoring
+   distribution, enrollment for a second certificate, and monitoring
    ({{fit}}, {{area-mtc}}).
 9. Dukhovni distinguished browsers that reuse landmarks from
    applications that open one connection and need neither transparency
@@ -2074,7 +2036,7 @@ the third what TLS server stacks send when they hold no chain the client
 accepts {{CARR-SELECTION}}. Their author, Danny Carr, was one of the
 workshop's note-takers, and the workshop did not review the datasets.
 
-Burt Kaliski offered for Verisign to write a survey of Merkle-tree designs,
+Kaliski offered for Verisign to write a survey of Merkle-tree designs,
 and a group of volunteers formed after the workshop. The survey would
 cover MTCs, MTLs, nested trees, and CT-style constructions, with
 requirements for a reusable primitive. It would be offered as input to
@@ -2102,14 +2064,13 @@ distribute verification policy and make post-quantum verification
 authoritative after a period with classical and post-quantum signatures
 in parallel, and left its mechanism open.
 
-Participants said that MTC still requires operational experience and better tooling,
+Participants said that MTC still required operational experience and better tooling,
 particularly around scaling single-writer logs,
-suitable HSMs, mirror synchronization, landmark distribution, enrolment
+suitable HSMs, mirror synchronization, landmark distribution, enrollment
 that returned certificates at different times, and private-PKI
 monitoring tools.
 
-Participants proposed segmenting devices that could not upgrade and treating their
-communications as plaintext. They
+Participants proposed segmenting devices that could not upgrade and treating their traffic as cleartext. They
 also proposed guidance that coding agents could find and read, alongside
 review practices to catch ad hoc cryptography, and suggested PQUIP as a
 venue.
