@@ -77,6 +77,12 @@ informative:
   RFC9881:
   RFC9909:
   RFC9810:
+  ECCG-ACM:
+    title: "Agreed Cryptographic Mechanisms, Version 2.0"
+    target: https://certification.enisa.europa.eu/document/download/a845662b-aee0-484e-9191-890c4cfa7aaa_en
+    author:
+    - org: European Cybersecurity Certification Group, Sub-group on Cryptography
+    date: 2025-04
   CNSA-FAQ:
     title: "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ"
     target: https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF
@@ -635,16 +641,19 @@ Merkle Tree Certificate (MTC)
   CA's signature over the tree head, so one signature covers a batch.
 
 Landmark and standalone certificate
-: A landmark is a tree head that relying parties receive in advance,
-  through an update channel, every few hours. A relying party holding
-  the corresponding landmark can accept the certificate data, public
-  key, and inclusion proof without the full signature, which is what
-  makes MTCs small. A certificate in that form is called
-  landmark-relative, and it is usable only with a relying party that has
-  the up-to-date predistributed log information
+: A landmark is a point in a CA's issuance log that the CA allocates
+  periodically, and relying parties receive in advance, through an
+  update channel, the hashes of the subtrees that landmarks define. A
+  relying party holding those hashes can accept the certificate data,
+  public key, and inclusion proof without any signature from the CA or
+  from a cosigner (a service that signs views of the CA's issuance log),
+  which is what makes these certificates small. A certificate in that
+  form is called landmark-relative, and it is usable only with a relying
+  party that has the up-to-date predistributed log information
   {{I-D.ietf-plants-merkle-tree-certs-07}}. A standalone certificate
-  carries the full signature and is the fallback when the relying party
-  has no usable landmark.
+  carries the CA signature and the cosignatures that relying-party
+  policy requires, and is the fallback when the relying party has no
+  usable landmark.
 
 Enrollment protocols
 : The protocols through which a subscriber obtains a certificate from a
@@ -1180,13 +1189,13 @@ Under those rules, deprecating one component may invalidate the
 composite.
 
 On Day 2 the question was put directly: what does the European Union's
-Agreed Cryptographic Mechanisms (ACM) text require when one component of
-a composite is deprecated? A composite proponent said the combination
-keeps the security of one component, and a participant said that is the
-current text. Another called the text vague. A speaker called it "very
-clear", said it requires an exception for anything else, and questioned
-whether 27 member countries would agree. One suggestion was to ask the
-authors what they intended.
+Agreed Cryptographic Mechanisms (ACM) text {{ECCG-ACM}} require when one
+component of a composite is deprecated? A composite proponent said the
+combination keeps the security of one component, and a participant said
+that is the current text. Another called the text vague. A speaker
+called it "very clear", said it requires an exception for anything else,
+and questioned whether 27 member countries would agree. One suggestion
+was to ask the authors what they intended.
 
 In a later exchange on document signing, a participant said that
 authorities decide what remains acceptable, and that one health
@@ -1278,11 +1287,14 @@ that needed safe re-signing with zero downtime {{PAPER-S22}}.
 Where a hash-based signature is added to identity cards, participants
 left open how a verifier could tell a legitimate older card from a
 forged one, since both lack the added signature, and suggested
-issuance-date cutoffs and physical features. They also left open whether
-credentials should become purely post-quantum or remain hybrid and how
-deprecating one component affects a composite's acceptance. A question
-about whether composites of two post-quantum algorithms would follow got
-no definite answer.
+issuance-date cutoffs and physical features. A cutoff helps only if
+something other than the card's classical signature authenticates the
+issuance date, because anyone who can forge that signature can also
+forge an earlier date. They also left open whether credentials should
+become purely post-quantum or remain hybrid and how deprecating one
+component affects a composite's acceptance. A question about whether
+composites of two post-quantum algorithms would follow got no definite
+answer.
 
 Participants reported that composites had not yet been certified. They
 said that some governments insist on Brainpool curves rather than P-256
@@ -1445,12 +1457,13 @@ Participants expected software-signing ecosystems to need years to move
 and some operational-technology roots to be used to verify firmware
 about 20 to 30 years after installation. They said post-quantum trust
 anchors should reach verifiers early, because a trust anchor delivered
-to such a device later, under a classical signature, can be forged, and
-that one forged root unlocks a fleet. Crypto4A's paper identifies
-offline verification needs when devices cannot reach certificate-status
-or trust services {{PAPER-S11}}, and Siemens's slides describe isolated
-networks and state a requirement for hash-then-sign modes for
-post-quantum signature algorithms {{SIEMENS-SLIDES}}.
+under a classical signature after that signature becomes forgeable
+cannot be trusted, and that a single forged root lets an attacker sign
+firmware for a whole fleet. Crypto4A's paper identifies offline
+verification needs when devices cannot reach certificate-status or trust
+services {{PAPER-S11}}, and Siemens's slides describe isolated networks
+and state a requirement for hash-then-sign modes for post-quantum
+signature algorithms {{SIEMENS-SLIDES}}.
 
 Retiring classical roots risks leaving older verifiers unable to verify,
 while keeping them preserves a downgrade path for an attacker able to
@@ -1587,9 +1600,12 @@ Enrollment protocols usually assume one request produces one
 certificate, but a second, smaller certificate can be produced hours
 later using a landmark. A panelist knew of no enrollment protocol that
 handled that sequence: ACME can tell a client to try later but does not
-handle more than one certificate. The panelist added that batching may
-make issuance take about 1.2 seconds instead of 0.4, which breaks
-one-second timeouts.
+handle more than one certificate. The MTC draft proposes an ACME
+extension under which the server links the landmark-relative certificate
+from the standalone certificate's response and serves it once it is
+ready {{I-D.ietf-plants-merkle-tree-certs-07}}. The panelist added that
+batching may make issuance take about 1.2 seconds instead of 0.4, which
+breaks one-second timeouts.
 
 When a participant said SCEP remained a common enterprise enrollment
 path, the reply was that SCEP cannot easily move to post-quantum
@@ -1668,15 +1684,16 @@ with a server. This preflight proposal uses a DNS-published short-lived
 KEM public key and its MTC to authenticate the server implicitly through
 KEM decapsulation, omitting Certificate and CertificateVerify messages
 and allowing early data without making DNS an authentication dependency
-{{PAPER-S47}}. Preflight's early-data forward secrecy is limited by the
-seven-day lifetime of its DNS-published key, while the rest of the
-connection keeps forward secrecy as today. A participant warned that if
-that seven-day credential were CA-issued, a renewal that failed over a
-three-day weekend would cause a site outage.
+{{PAPER-S47}}. Asked about forward secrecy, Jackson said that early
+data, encrypted under a key derived from the DNS-published key, is only
+as strong as that seven-day key, while the rest of the connection keeps
+forward secrecy as today. A participant warned that if that seven-day
+credential were CA-issued, a renewal that failed over a three-day
+weekend would cause a site outage.
 
 Jackson said Benjamin's CA-based migration plan protects a site only
 once every client removes classical CAs, and costs servers about 5 KB
-more per chain, which makes it hard to sell at the start. Benjamin
+more per chain, which makes it hard to justify at the start. Benjamin
 estimated that Certificate Transparency logs would grow about tenfold
 with conventional ML-DSA certificates and shrink to about one tenth of
 their current size with MTCs.
