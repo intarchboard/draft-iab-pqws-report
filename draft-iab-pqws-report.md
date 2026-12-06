@@ -811,10 +811,7 @@ per hour. For an archive, Aleutian AI's paper calculated that a million
 records would carry 3.31 GB of ML-DSA-65 signatures, against about 64 MB
 for raw P-256 signatures {{PAPER-S38}}.
 
-Participants reported that an algorithm's speed on a processor did not
-predict what it would cost inside an application. One participant said
-that in signature validation the size of the key dominates, and not the
-arithmetic. Aleutian AI's randomized rerun did not reproduce the signing
+Participants reported that an algorithm's speed on a processor did not predict what it would cost inside an application ({{area-embedded}}). Aleutian AI's randomized rerun did not reproduce the signing
 gap that its paper had reported between ML-DSA-65 and Ed25519 calls to a
 cloud key management service, a median of 266.6 against 245.4
 milliseconds, or about 8% of the ML-DSA-65 call {{PAPER-S38}}: the
@@ -829,8 +826,7 @@ from laboratory work to a CMVP certificate, so a product meant for a
 hash-based signatures, participants said the ban in NIST Special
 Publication (SP) 800-208 on reusing signing state and on exporting or
 cloning the private key was an obstacle to HSM backup, clustering, and
-decades-long roots. Some wanted smaller SLH-DSA parameter sets because
-this stateless scheme avoids the state problem ({{area-code}}).
+decades-long roots ({{area-code}}).
 
 Despite documents such as {{RFC9794}} helping to standardize terminology,
 vendors' marketing materials continue to perpetuate confusion by using inconsistent terminology.
@@ -1079,7 +1075,7 @@ that each CA maintains, an inclusion proof in each certificate, and log
 information predistributed to relying parties through an update channel
 {{I-D.ietf-plants-merkle-tree-certs-07}}. One CA signature covers a
 batch of certificates, and a relying party that already holds a recent
-landmark can accept a certificate without that signature. Benjamin estimated that Certificate Transparency logs would grow about tenfold with conventional ML-DSA certificates and shrink to about one tenth of their current size with MTCs.
+landmark can accept a certificate without that signature ({{area-web}}).
 
 Aaron Gable of Let's Encrypt said Internet-scale deployment is manageable: the design needs few
 signatures per second, cheap hashes, and tens of gigabytes of storage
@@ -1088,8 +1084,7 @@ because replicas and automatic restarts can sign two conflicting tree
 heads and end the log, and Gable said linear tree state conflicts with
 many modern deployment practices.
 
-No library yet assembled the MTC
-signature block. Participants found few HSMs that sign ML-DSA, fewer
+Participants found few HSMs that sign ML-DSA, fewer
 still with the FIPS approval that private-PKI audits may require.
 
 A
@@ -1097,12 +1092,6 @@ panelist knew of no enrollment protocol in which one request yields a second, sm
 Benjamin described the pipeline that must carry more than one
 certificate from the CA through ACME clients and serving software into
 TLS libraries as under-invested ({{area-mtc}}).
-
-A language model given the MTC draft and the log specifications, Aaron
-Gable said, produces a compliant implementation in a few hours, if one
-accepts the output. He said Let's Encrypt's four-person team had spent
-about five months on an integrated, high-assurance implementation, and
-was almost done.
 
 Ericsson's paper says the company would consider MTCs only if they
 become broadly available and the performance of conventional ML-DSA
@@ -1323,9 +1312,7 @@ no definite answer.
 Participants reported that composites had not yet
 been certified. They said that some governments insist on Brainpool
 curves rather than P-256 in composites, and that European rules require
-a combination to be as strong as its strongest component. One
-participant warned that each jurisdiction's combination could require
-its own key hierarchy.
+a combination to be as strong as its strongest component ({{themes-diverging}}).
 
 - Participants reported that identity-provider migration depended on
   JOSE, OAuth, and post-quantum conformance tests.
@@ -1647,9 +1634,7 @@ To deliver the landmarks needed for smaller certificates, a panelist
 favored an operating system (OS) service, while a participant argued
 that applications could fetch the landmarks themselves. Deployments
 seeking transparency or reduced HSM work would mostly use standalone
-certificates, another panelist expected. Viktor Dukhovni distinguished
-browsers that reuse landmarks from applications that open one connection
-and need neither transparency nor the landmark optimization.
+certificates, another panelist expected.
 
 Gable said landmarks are easier with client authentication, where
 relying parties are few and controlled, than with browsers in the Web
@@ -1677,7 +1662,7 @@ WebTrust lists four allowed algorithms, none of them post-quantum.
 - A panelist knew of no enrollment protocol that handled one request
   yielding a standalone certificate and a later, smaller
   landmark-relative certificate.
-- Dukhovni noted that landmarks help where a relying party such as a
+- Viktor Dukhovni noted that landmarks help where a relying party such as a
   browser reuses them across connections, adding that MTC is unnecessary
   when neither landmark optimization nor transparency is needed.
 
@@ -1772,10 +1757,7 @@ supported classical root rollover for about 20 years, using the
 old-with-new and new-with-old link certificates of the Certificate
 Management Protocol {{RFC4210}} (since obsoleted by {{RFC9810}}), but
 participants expected parallel classical and post-quantum hierarchies
-for years, because clients updated unevenly and did not all implement
-rollover. One participant said of a classical root that signs a
-post-quantum one, "The thing that you're rooting is the thing that's
-about to die."
+for years, because clients updated unevenly and did not all implement rollover ({{roots-rollover}}).
 
 Where TLS stacks lacked ML-DSA, Entrust carried
 post-quantum client authentication inside classical TLS, and Gray said
