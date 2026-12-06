@@ -1413,15 +1413,16 @@ ML-DSA-65, nearly 55 times the 192 bytes they take with Ed25519, before
 names, extensions, encoding, transparency information, and protocol
 framing are counted. SLH-DSA keys are small, but its standardized
 signatures range from 7,856 to 49,856 bytes depending on the parameter
-set. In the QUIC transport protocol <span>[<a href="#RFC9000" class="cite xref">RFC9000</a>]</span>, a server that has not
+set.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">In the QUIC transport protocol <span>[<a href="#RFC9000" class="cite xref">RFC9000</a>]</span>, a server that has not
 yet validated the client's address may send at most three times what it
 has received, which after one minimum-size Initial datagram of 1,200
 bytes is 3,600 bytes, and one ML-DSA-65 key and signature already total
-5,261 bytes <span>[<a href="#FIPS204" class="cite xref">FIPS204</a>]</span>.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">Knowing the size of a signature does not establish whether an
+5,261 bytes <span>[<a href="#FIPS204" class="cite xref">FIPS204</a>]</span>.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">Knowing the size of a signature does not establish whether an
 application can carry it, that is, fit it into its packets, memory, and
-time budgets.<a href="#section-1-5" class="pilcrow">¶</a></p>
-<p id="section-1-6">The question behind the workshop was why the post-quantum signature work
+time budgets.<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-7">The question behind the workshop was why the post-quantum signature work
 the IETF had already published was not yet widely used in production
 systems, and what the people designing the proposals still in
 development could learn from deployment experience. The workshop sought
@@ -1433,15 +1434,16 @@ panelist knew of no enrollment protocol that returns a second
 certificate for the same request at a later time, which Merkle Tree
 Certificates with landmarks need (<a href="#area-mtc" class="auto internal xref">Section 4.5</a>), and <span>[<a href="#RFC9881" class="cite xref">RFC9881</a>]</span> allows
 three ML-DSA private-key formats, a choice that some participants
-considered too late to reopen (<a href="#area-embedded" class="auto internal xref">Section 4.2</a>).<a href="#section-1-6" class="pilcrow">¶</a></p>
-<p id="section-1-7">No participant reported a security issue in the implementations of
+considered too late to reopen (<a href="#area-embedded" class="auto internal xref">Section 4.2</a>).<a href="#section-1-7" class="pilcrow">¶</a></p>
+<p id="section-1-8">No participant reported a security issue in the implementations of
 ML-DSA or SLH-DSA, and Ericsson's paper calls the two algorithms the
 only mature options for systems that must migrate by 2030 or 2031
 <span>[<a href="#PAPER-S45" class="cite xref">PAPER-S45</a>]</span>. For those two dates the paper cites three government
 documents: Australian guidance on planning for post-quantum
 cryptography, a United States presidential action of June 2026, and a
 French guide to cryptographic mechanisms <span>[<a href="#PAPER-S45" class="cite xref">PAPER-S45</a>]</span>. The workshop did
-not assess either algorithm's security. Participants and papers reported
+not assess either algorithm's security.<a href="#section-1-8" class="pilcrow">¶</a></p>
+<p id="section-1-9">Participants and papers reported
 deployment obstacles including FIPS 140-3 validation delays, bans on
 exporting or cloning stateful private keys, Public-Key Cryptography
 Standards #11 (PKCS#11) without post-quantum support, incompatible
@@ -1449,14 +1451,16 @@ private-key formats, handshakes that exceeded TCP's initial congestion
 window, too little device memory to hold and verify certificate chains,
 and package clients needing upgrades before signers can switch, all of
 which this report discusses under the first two of the four obstacles
-that follow (<a href="#stops" class="auto internal xref">Section 3.1</a>, <a href="#roots" class="auto internal xref">Section 3.2</a>). Composites, Merkle Tree
+that follow (<a href="#stops" class="auto internal xref">Section 3.1</a>, <a href="#roots" class="auto internal xref">Section 3.2</a>).<a href="#section-1-9" class="pilcrow">¶</a></p>
+<p id="section-1-10">Composites, Merkle Tree
 Certificates, and KEM-based authentication, the proposals still in
 development at the time of the workshop, each moved cost from one
 constraint to another without removing it. The deployment experience
 reported at the workshop was evidence for the work on those proposals
-rather than direction to it.<a href="#section-1-7" class="pilcrow">¶</a></p>
-<p id="section-1-8">Four obstacles came up again and again. First, the new keys and
-signatures break old size limits. Second, participants argued that
+rather than direction to it.<a href="#section-1-10" class="pilcrow">¶</a></p>
+<p id="section-1-11">Four obstacles came up again and again. First, the new keys and
+signatures break old size limits.<a href="#section-1-11" class="pilcrow">¶</a></p>
+<p id="section-1-12">Second, participants argued that
 verifiers and the roots they trust have to move first and take the
 longest to update. John Gray said Entrust had supported replacing a root
 using link certificates, in which the old root and the new root sign
@@ -1467,12 +1471,14 @@ A paper by David Benjamin of Chrome argues that a migration does not offer any p
 clients stop accepting classical roots <span>[<a href="#PAPER-S46" class="cite xref">PAPER-S46</a>]</span>, and participants
 warned that a verifier trusting both classical and post-quantum roots
 remains open to downgrade by an attacker able to forge classical
-signatures. Third, several proposed approaches do more than swap a
+signatures.<a href="#section-1-12" class="pilcrow">¶</a></p>
+<p id="section-1-13">Third, several proposed approaches do more than swap a
 classical signature algorithm for a post-quantum one, and each of them
-comes with costs. Fourth, diverging regulatory requirements and
+comes with costs.<a href="#section-1-13" class="pilcrow">¶</a></p>
+<p id="section-1-14">Fourth, diverging regulatory requirements and
 technical constraints are driving different approaches to post-quantum
-authentication.<a href="#section-1-8" class="pilcrow">¶</a></p>
-<p id="section-1-9"><a href="#themes" class="auto internal xref">Section 3</a> reports the obstacles that deployments encountered
+authentication.<a href="#section-1-14" class="pilcrow">¶</a></p>
+<p id="section-1-15"><a href="#themes" class="auto internal xref">Section 3</a> reports the obstacles that deployments encountered
 (<a href="#stops" class="auto internal xref">Section 3.1</a>), what has to change first (<a href="#roots" class="auto internal xref">Section 3.2</a>), four examples of
 making post-quantum signatures fit into existing systems and the
 trade-offs of doing so (<a href="#fit" class="auto internal xref">Section 3.3</a>), and where requirements diverge
@@ -1480,15 +1486,15 @@ trade-offs of doing so (<a href="#fit" class="auto internal xref">Section 3.3</a
 had reached and which obstacles it encountered. <a href="#conclusions" class="auto internal xref">Section 5</a> lists
 statements that the authors selected from the workshop record and the
 points on which participants did not agree. <a href="#follow-on" class="auto internal xref">Section 6</a> records what
-participants proposed to do next and what some advised against.<a href="#section-1-9" class="pilcrow">¶</a></p>
-<p id="section-1-10">A reader new to post-quantum cryptography can start with the terminology
+participants proposed to do next and what some advised against.<a href="#section-1-15" class="pilcrow">¶</a></p>
+<p id="section-1-16">A reader new to post-quantum cryptography can start with the terminology
 in <a href="#terminology" class="auto internal xref">Section 1.3</a> and the four subsections of <a href="#themes" class="auto internal xref">Section 3</a>, which can be
 read without the rest of the report. A reader with one deployment in
 mind can start with Table 1 in <a href="#areas" class="auto internal xref">Section 4</a>, which lists twelve kinds of
 deployment, their stages, and their obstacles. An IETF participant can
 find the working groups and protocols that the evidence bears on in
 <a href="#fit" class="auto internal xref">Section 3.3</a>. The appendices hold the agenda, including the position-paper
-titles.<a href="#section-1-10" class="pilcrow">¶</a></p>
+titles.<a href="#section-1-16" class="pilcrow">¶</a></p>
 <div id="views-expressed-in-this-report">
 <section id="section-1.1">
         <h3 id="name-views-expressed-in-this-rep">
@@ -1758,14 +1764,15 @@ tokens, on constrained devices, and in archives.<a href="#section-3.1-1" class="
 Participants explained that a first flight of handshake messages larger
 than TCP's initial congestion window costs a round trip, and that the
 more data a flight carries, the more it is exposed to loss.
-While for some participants' deployments additional round trips were not a primary concern, key and certificate size generally, and handshake round trips specifically, were a common recurring theme throughout the workshop. Asked about
+While for some participants' deployments additional round trips were not a primary concern, key and certificate size generally, and handshake round trips specifically, were a common recurring theme throughout the workshop.<a href="#section-3.1.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.1-2">Asked about
 middleboxes that may fail even when the client and server work, one
 participant replied that the network is out to get you, and listed where
 else such size limits apply: maximum segment size clamping, DNS message
 sizes, network-access authentication, low-power radios, and stateless
 first flights. One specific example is the Client-Cert and Client-Cert-Chain HTTP headers defined in <span>[<a href="#RFC9440" class="cite xref">RFC9440</a>]</span>, which run into a problem when web servers
-commonly limit HTTP headers to 8 KiB.
-A paper by Tirumaleswar Reddy.K of Nokia and Hannes
+commonly limit HTTP headers to 8 KiB.<a href="#section-3.1.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.1.1-3">A paper by Tirumaleswar Reddy.K of Nokia and Hannes
 Tschofenig of the University of the Bundeswehr Munich adds a case in
 which size causes failure and not only delay: in the Internet Key
 Exchange Protocol Version 2 (IKEv2) and the Extensible Authentication
@@ -1773,8 +1780,8 @@ Protocol (EAP), a larger certificate chain can make the whole exchange
 fail. The paper explains that when one fragment is lost, IKEv2
 retransmits the whole fragmented message after the retransmission timer
 expires, and that existing EAP implementations limit how much
-certificate data they can carry <span>[<a href="#PAPER-S44" class="cite xref">PAPER-S44</a>]</span>.<a href="#section-3.1.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.1.1-2">Cisco's slides describe a simulation of software-defined wide area
+certificate data they can carry <span>[<a href="#PAPER-S44" class="cite xref">PAPER-S44</a>]</span>.<a href="#section-3.1.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.1.1-4">Cisco's slides describe a simulation of software-defined wide area
 network (SD-WAN) control connections in which 16.3% of ML-DSA-87
 handshakes at 3% packet loss took more than 5 seconds over Datagram
 Transport Layer Security (DTLS) 1.2 <span>[<a href="#RFC6347" class="cite xref">RFC6347</a>]</span>, against 0.2% over DTLS
@@ -1783,10 +1790,10 @@ difference to DTLS 1.2 retransmitting a whole flight of handshake
 messages when one datagram is lost, and proposed moving to DTLS 1.3
 before changing credentials. A participant asked whether retransmission
 timers were driving the result. The presenters replied that the initial
-timer was about one second and that they would look at tuning.<a href="#section-3.1.1-2" class="pilcrow">¶</a></p>
-<p id="section-3.1.1-3">One participant said in the Day 2 network layer and DNS session, "Please
+timer was about one second and that they would look at tuning.<a href="#section-3.1.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.1.1-5">One participant said in the Day 2 network layer and DNS session, "Please
 don't do DTLS 1.2 and PQ." Anyone deploying it, the same participant
-said, would be the only one doing so and would maintain it forever.<a href="#section-3.1.1-3" class="pilcrow">¶</a></p>
+said, would be the only one doing so and would maintain it forever.<a href="#section-3.1.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="stops-requests">
@@ -1799,20 +1806,21 @@ send during a typical identity proofing and verification journey. It
 rose from 6.7 kilobytes (KB) to 44.5 KB with ML-DSA-65 and the
 Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) parameter set
 ML-KEM-768, and to 56.7 KB with X-Wing and ML-DSA-65/ES256
-<span>[<a href="#PAPER-S22" class="cite xref">PAPER-S22</a>]</span>. A signed OAuth request passed by value in a URL grows
+<span>[<a href="#PAPER-S22" class="cite xref">PAPER-S22</a>]</span>.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.1.2-2">A signed OAuth request passed by value in a URL grows
 with its signature, and the GDS paper lists Amazon Web Services (AWS)
 URL limits of 8 or 10 kibibytes (KiB) for API Gateway, 8 KiB for
 CloudFront, and 16 KiB for Application Load Balancer request lines.
 Pushed Authorization Requests <span>[<a href="#RFC9126" class="cite xref">RFC9126</a>]</span> and other ways of passing the
 request by reference ease those limits, though the paper notes that they
-bring security and migration questions of their own <span>[<a href="#PAPER-S22" class="cite xref">PAPER-S22</a>]</span>.<a href="#section-3.1.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.1.2-2">At the time of the workshop, identity deployments that could not depart
+bring security and migration questions of their own <span>[<a href="#PAPER-S22" class="cite xref">PAPER-S22</a>]</span>.<a href="#section-3.1.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.1.2-3">At the time of the workshop, identity deployments that could not depart
 from published specifications were waiting for post-quantum support in
 JSON Object Signing and Encryption (JOSE), OAuth, and the OpenID
 conformance suites (<a href="#area-identity" class="auto internal xref">Section 4.1</a>). Some arguments have been made that
 the typical 15-minute lifetime of authentication tokens makes them a less urgent priority for post-quantum migration, but one participant called the short
 lifetime of a token a distraction: what matters is how long the signing
-key is used and how long verifiers accept signatures from it, an observation analogous to the one made for the Web PKI in <span>[<a href="#PAPER-S46" class="cite xref">PAPER-S46</a>]</span> that a verifier only gains post-quantum security once it no longer trusts any classical trust anchors.<a href="#section-3.1.2-2" class="pilcrow">¶</a></p>
+key is used and how long verifiers accept signatures from it, an observation analogous to the one made for the Web PKI in <span>[<a href="#PAPER-S46" class="cite xref">PAPER-S46</a>]</span> that a verifier only gains post-quantum security once it no longer trusts any classical trust anchors.<a href="#section-3.1.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="stops-devices">
@@ -1864,18 +1872,20 @@ ready for post-quantum cryptography and was not sure which organization,
 if any, the question belonged to.<a href="#section-3.1.4-2" class="pilcrow">¶</a></p>
 <p id="section-3.1.4-3">When PKCS#11 did not yet support new algorithms, vendors shipped their
 own interfaces and integrators re-implemented against each one,
-participants reported. Aleutian AI's Go, Python, and JavaScript
+participants reported.<a href="#section-3.1.4-3" class="pilcrow">¶</a></p>
+<p id="section-3.1.4-4">Aleutian AI's Go, Python, and JavaScript
 verifiers disagreed on the signed bytes of the same record, down to the
 escaping of characters such as the ampersand, and it moved its records
-to a typed, length-prefixed encoding <span>[<a href="#ALEUTIAN-SLIDES" class="cite xref">ALEUTIAN-SLIDES</a>]</span>. Zscaler's
+to a typed, length-prefixed encoding <span>[<a href="#ALEUTIAN-SLIDES" class="cite xref">ALEUTIAN-SLIDES</a>]</span>.<a href="#section-3.1.4-4" class="pilcrow">¶</a></p>
+<p id="section-3.1.4-5">Zscaler's
 paper asks for the 32-byte seed as the stored and exchanged form of the
 ML-DSA private key <span>[<a href="#PAPER-S21" class="cite xref">PAPER-S21</a>]</span>, the form <span>[<a href="#RFC9881" class="cite xref">RFC9881</a>]</span> recommends.
 Chainguard's paper reports that Go and the Go Cryptographic Module
 serialize ML-DSA and ML-KEM private keys as seeds, while Chainguard's
 FIPS provider for OpenSSL 3.6 imports only the semi-expanded form.
 Without a fallback that Chainguard added, binaries enabling the provider
-would have crashed <span>[<a href="#PAPER-S49" class="cite xref">PAPER-S49</a>]</span>.<a href="#section-3.1.4-3" class="pilcrow">¶</a></p>
-<p id="section-3.1.4-4">Gray said that in one instance where Entrust's TLS stack did not support ML-DSA,
+would have crashed <span>[<a href="#PAPER-S49" class="cite xref">PAPER-S49</a>]</span>.<a href="#section-3.1.4-5" class="pilcrow">¶</a></p>
+<p id="section-3.1.4-6">Gray said that in one instance where Entrust's TLS stack did not support ML-DSA,
 Entrust implemented post-quantum client authentication in the application layer
 carried over classical TLS, at a cost in identity and key-management
 complexity. Asked what was given up and whether the design was written
@@ -1883,7 +1893,7 @@ down, Gray said a channel-binding-style policy checks that the names match, and 
 Gray said the workaround was not what Entrust had wanted.
 There were discussions around why the exported authenticator mechanism for TLS <span>[<a href="#RFC9261" class="cite xref">RFC9261</a>]</span> is not used for cases like this, with several participants expressing
 opinions that this mechanism forwards complex authentication and identity handling
-to application developers who often do not understand the implications.<a href="#section-3.1.4-4" class="pilcrow">¶</a></p>
+to application developers who often do not understand the implications.<a href="#section-3.1.4-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="stops-agents">
@@ -1945,7 +1955,8 @@ unacceptable.<a href="#section-3.2.1-2" class="pilcrow">¶</a></p>
 still rests on the algorithm being retired. Each verifier trusts a root
 key it was given at manufacture or installation, and a new root can be
 introduced by having the old root sign it, so that clients that already
-trust the old root accept the new one. Viktor Dukhovni of OpenSSL knew of no client
+trust the old root accept the new one.<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.2-2">Viktor Dukhovni of OpenSSL knew of no client
 that imported a new X.509 root because the old root certified it, and
 said X.509 has no equivalent of <span>[<a href="#RFC5011" class="cite xref">RFC5011</a>]</span>, under which a DNSSEC
 validator waits through an add hold-down of 30 days or the key set's
@@ -1953,11 +1964,12 @@ original time to live, whichever is longer, before adopting a new trust
 anchor that the current one has signed. Gray said not every client
 implemented the link certificates Entrust had supported for about 20
 years, and his alternative was a parallel post-quantum PKI followed by
-an operation to move users to it. One participant said, "The thing that
+an operation to move users to it.<a href="#section-3.2.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.2.2-3">One participant said, "The thing that
 you're rooting is the thing that's about to die." Clients update their
 trust anchors at different times, the same participant added, so there
-is no flag day on which everyone can switch.<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2.2-2">Cross-signing as a migration mechanism for TLS, as when the old root certifies
+is no flag day on which everyone can switch.<a href="#section-3.2.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.2.2-4">Cross-signing as a migration mechanism for TLS, as when the old root certifies
 the new one, also depends on the server sending each client a chain that
 client can verify.
 A paper by Panos Kampanakis of AWS and Dukhovni reports tests in which OpenSSL,
@@ -1965,7 +1977,7 @@ s2n-tls, and nginx (using OpenSSL) each chose a chain by the public key
 of the leaf certificate and did not honor the signature algorithms the
 client advertised for the certificates above it, so a client that
 advertised only ECDSA could be sent a post-quantum intermediate
-<span>[<a href="#PAPER-S23" class="cite xref">PAPER-S23</a>]</span> (<a href="#area-enterprise" class="auto internal xref">Section 4.7</a>), indicating that cross-signing was not a reliable migration mechanism for TLS in those tests.<a href="#section-3.2.2-2" class="pilcrow">¶</a></p>
+<span>[<a href="#PAPER-S23" class="cite xref">PAPER-S23</a>]</span> (<a href="#area-enterprise" class="auto internal xref">Section 4.7</a>), indicating that cross-signing was not a reliable migration mechanism for TLS in those tests.<a href="#section-3.2.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="roots-devices">
@@ -2117,30 +2129,34 @@ signatures per second, cheap hashes, and tens of gigabytes of storage
 per day. The log, though, needs a single writer holding a tight lock,
 because replicas and automatic restarts can sign two conflicting tree
 heads and end the log, and Gable said linear tree state conflicts with
-many modern deployment practices. No library yet assembled the MTC
+many modern deployment practices.<a href="#section-3.3.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.3.1-3">No library yet assembled the MTC
 signature block. Participants found few HSMs that sign ML-DSA, fewer
-still with the FIPS approval that private-PKI audits may require. A
+still with the FIPS approval that private-PKI audits may require.<a href="#section-3.3.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.3.1-4">A
 panelist knew of no enrollment protocol in which one request yields a second, smaller certificate hours later, as landmarks require, and
 Benjamin described the pipeline that must carry more than one
 certificate from the CA through ACME clients and serving software into
-TLS libraries as under-invested (<a href="#area-mtc" class="auto internal xref">Section 4.5</a>).<a href="#section-3.3.1-2" class="pilcrow">¶</a></p>
-<p id="section-3.3.1-3">A language model given the MTC draft and the log specifications, Aaron
+TLS libraries as under-invested (<a href="#area-mtc" class="auto internal xref">Section 4.5</a>).<a href="#section-3.3.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.3.1-5">A language model given the MTC draft and the log specifications, Aaron
 Gable said, produces a compliant implementation in a few hours, if one
 accepts the output. He said Let's Encrypt's four-person team had spent
 about five months on an integrated, high-assurance implementation, and
-was almost done.<a href="#section-3.3.1-3" class="pilcrow">¶</a></p>
-<p id="section-3.3.1-4">Ericsson's paper says the company would consider MTCs only if they
+was almost done.<a href="#section-3.3.1-5" class="pilcrow">¶</a></p>
+<p id="section-3.3.1-6">Ericsson's paper says the company would consider MTCs only if they
 become broadly available and the performance of conventional ML-DSA
 certificates proves problematic <span>[<a href="#PAPER-S45" class="cite xref">PAPER-S45</a>]</span>. Browsers reuse landmarks
 across many connections, Dukhovni said, adding that MTC is unnecessary
-when neither landmark optimization nor transparency is needed. Gable said a factory could sign about 100,000 device certificates in one tree, declare a landmark, and give it to the
+when neither landmark optimization nor transparency is needed.<a href="#section-3.3.1-6" class="pilcrow">¶</a></p>
+<p id="section-3.3.1-7">Gable said a factory could sign about 100,000 device certificates in one tree, declare a landmark, and give it to the
 relying party. But other participants said that their factory setting is extremely unfriendly to batching since devices requiring on-board
 private key generation only get milliseconds of connectivity to the
 manufacturing infrastructure during which to receive their certificate
 and cannot afford to wait for batching. This illustrates that where
-MTCs are and are not suitable is an open problem. For records checked individually, Aleutian AI's paper rejects tree signing because
+MTCs are and are not suitable is an open problem.<a href="#section-3.3.1-7" class="pilcrow">¶</a></p>
+<p id="section-3.3.1-8">For records checked individually, Aleutian AI's paper rejects tree signing because
 each check would need a record and an inclusion proof tied to a signed
-root <span>[<a href="#PAPER-S38" class="cite xref">PAPER-S38</a>]</span>.<a href="#section-3.3.1-4" class="pilcrow">¶</a></p>
+root <span>[<a href="#PAPER-S38" class="cite xref">PAPER-S38</a>]</span>.<a href="#section-3.3.1-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="fit-kem">
@@ -2157,13 +2173,14 @@ for the peer in that handshake, so it does not authenticate a firmware
 image, software package, or archived document that must be verified
 independently and offline. KEM-based authentication does not give the
 same properties as a signature because it is repudiable, a participant
-said. About fifteen participants said they had considered it for their
+said.<a href="#section-3.3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.3.2-2">About fifteen participants said they had considered it for their
 products. An Adva presenter reported KEM-based authentication taking up
 to about half the time of signatures on optical links, and Ericsson's
 paper calls for lightweight KEM- and non-interactive key exchange
 (NIKE)-based authentication on constrained Internet of Things (IoT)
 radios <span>[<a href="#PAPER-S45" class="cite xref">PAPER-S45</a>]</span>. Participants sought coordination across TLS,
-IPsec, LAKE, and SSH.<a href="#section-3.3.2-1" class="pilcrow">¶</a></p>
+IPsec, LAKE, and SSH.<a href="#section-3.3.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="fit-fewer">
@@ -2246,18 +2263,20 @@ either and that even the United States position was unclear. They
 described European rules under which a combination must be as strong as
 its strongest component, a requirement some composites do not meet.
 Under those rules, deprecating one component may invalidate the
-composite. On Day 2 the question was put directly: what does the
+composite.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<p id="section-3.4-2">On Day 2 the question was put directly: what does the
 European Union's Agreed Cryptographic Mechanisms (ACM) text require when
 one component of a composite is deprecated? A composite proponent said
 the combination keeps the security of one component, and a participant
 said that is the current text. Another called the text vague. A speaker
 called it "very clear", said it requires an exception for anything else,
 and questioned whether 27 member countries would agree. One suggestion
-was to ask the authors what they intended. In a later exchange on
+was to ask the authors what they intended.<a href="#section-3.4-2" class="pilcrow">¶</a></p>
+<p id="section-3.4-3">In a later exchange on
 document signing, a participant said that authorities decide what
 remains acceptable, and that one health infrastructure meant to move
-from RSA-2048 to RSA-3072 years earlier had moved only in 2026.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
-<p id="section-3.4-2">Netflix's McDiarmid-Sterling said that divergent standards are the problem,
+from RSA-2048 to RSA-3072 years earlier had moved only in 2026.<a href="#section-3.4-3" class="pilcrow">¶</a></p>
+<p id="section-3.4-4">Netflix's McDiarmid-Sterling said that divergent standards are the problem,
 that regulatory regimes may not overlap, and that the United States
 National Security Agency (NSA) says no hybrid while somebody else
 requires it. A participant said industry wants fewer options, because a
@@ -2268,15 +2287,15 @@ combinatorial explosion, in which each jurisdiction's combination of
 algorithms needs its own key hierarchy. In the Day 2 enterprise session,
 one of the vendors that had shipped firmware signing with a classical
 signature and LMS said pressure against hybrids could make its design,
-which it called conservative, harder to continue.<a href="#section-3.4-2" class="pilcrow">¶</a></p>
-<p id="section-3.4-3">Other sections record further rules that participants raised: FIPS 140-3
+which it called conservative, harder to continue.<a href="#section-3.4-4" class="pilcrow">¶</a></p>
+<p id="section-3.4-5">Other sections record further rules that participants raised: FIPS 140-3
 module validation and the SP 800-208 restrictions on stateful keys
 (<a href="#stops-validation" class="auto internal xref">Section 3.1.4</a>), an eIDAS 2.0 that was still classical
 (<a href="#area-identity" class="auto internal xref">Section 4.1</a>), at least one country's rule against symmetric-only
 authentication (<a href="#fit-fewer" class="auto internal xref">Section 3.3.3</a>), and audit criteria that list no
 post-quantum algorithm (<a href="#area-mtc" class="auto internal xref">Section 4.5</a>). Asked what moves an organization
 that acts only on a regulatory deadline, participants pointed to
-post-quantum requirements in procurement contracts (<a href="#area-code" class="auto internal xref">Section 4.3</a>).<a href="#section-3.4-3" class="pilcrow">¶</a></p>
+post-quantum requirements in procurement contracts (<a href="#area-code" class="auto internal xref">Section 4.3</a>).<a href="#section-3.4-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2417,38 +2436,39 @@ issuance-date cutoffs and physical features. They also left open whether
 credentials should become purely post-quantum or remain hybrid and how
 deprecating one component affects a composite's acceptance. A question
 about whether composites of two post-quantum algorithms would follow got
-no definite answer. Participants reported that composites had not yet
+no definite answer.<a href="#section-4.1-5" class="pilcrow">¶</a></p>
+<p id="section-4.1-6">Participants reported that composites had not yet
 been certified. They said that some governments insist on Brainpool
 curves rather than P-256 in composites, and that European rules require
 a combination to be as strong as its strongest component. One
 participant warned that each jurisdiction's combination could require
-its own key hierarchy.<a href="#section-4.1-5" class="pilcrow">¶</a></p>
+its own key hierarchy.<a href="#section-4.1-6" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-4.1-6.1">
-            <p id="section-4.1-6.1.1">Participants reported that identity-provider migration depended on
-JOSE, OAuth, and post-quantum conformance tests.<a href="#section-4.1-6.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-4.1-7.1">
+            <p id="section-4.1-7.1.1">Participants reported that identity-provider migration depended on
+JOSE, OAuth, and post-quantum conformance tests.<a href="#section-4.1-7.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.1-6.2">
-            <p id="section-4.1-6.2.1">In GDS's prototype, the data sent during one identity journey grew
+          <li class="normal" id="section-4.1-7.2">
+            <p id="section-4.1-7.2.1">In GDS's prototype, the data sent during one identity journey grew
 from 6.7 KB to 44.5 KB with ML-DSA-65 and ML-KEM-768 <span>[<a href="#PAPER-S22" class="cite xref">PAPER-S22</a>]</span>.
 Signed requests faced URL limits as low as 8 KiB in AWS services.
 Millions of existing credentials also needed re-signing with zero
-downtime <span>[<a href="#PAPER-S22" class="cite xref">PAPER-S22</a>]</span>.<a href="#section-4.1-6.2.1" class="pilcrow">¶</a></p>
+downtime <span>[<a href="#PAPER-S22" class="cite xref">PAPER-S22</a>]</span>.<a href="#section-4.1-7.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.1-6.3">
-            <p id="section-4.1-6.3.1">Participants left open how a verifier distinguishes a legitimate older
+          <li class="normal" id="section-4.1-7.3">
+            <p id="section-4.1-7.3.1">Participants left open how a verifier distinguishes a legitimate older
 card from a forged one when both lack the added post-quantum
-signature.<a href="#section-4.1-6.3.1" class="pilcrow">¶</a></p>
+signature.<a href="#section-4.1-7.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.1-6.4">
-            <p id="section-4.1-6.4.1">Participants reported that composites had not yet been certified, and
+          <li class="normal" id="section-4.1-7.4">
+            <p id="section-4.1-7.4.1">Participants reported that composites had not yet been certified, and
 left open whether deprecating one component would invalidate the
-combination.<a href="#section-4.1-6.4.1" class="pilcrow">¶</a></p>
+combination.<a href="#section-4.1-7.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.1-6.5">
-            <p id="section-4.1-6.5.1">With eIDAS 2.0 and the European Digital Identity Wallet still
+          <li class="normal" id="section-4.1-7.5">
+            <p id="section-4.1-7.5.1">With eIDAS 2.0 and the European Digital Identity Wallet still
 classical, participants said crypto agility, the ability to migrate
-again, should be strongly considered.<a href="#section-4.1-6.5.1" class="pilcrow">¶</a></p>
+again, should be strongly considered.<a href="#section-4.1-7.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -2673,15 +2693,16 @@ In a separate simulation in Cisco's slides, at 3% loss with ML-DSA-87,
 1.3, and the 95th-percentile time to establish a connection was 15.1
 seconds against 2.1 seconds <span>[<a href="#CISCO-SDWAN-SLIDES" class="cite xref">CISCO-SDWAN-SLIDES</a>]</span>. ML-DSA verifies in
 well under a millisecond, the paper says <span>[<a href="#PAPER-S31" class="cite xref">PAPER-S31</a>]</span>, and it
-concludes, "The wire and the loss are the problem." The NSA mandates
+concludes, "The wire and the loss are the problem."<a href="#section-4.4-4" class="pilcrow">¶</a></p>
+<p id="section-4.4-5">The NSA mandates
 ML-DSA-87 for United States national security systems in its Commercial
 National Security Algorithm Suite 2.0 (CNSA 2.0) <span>[<a href="#CNSA-FAQ" class="cite xref">CNSA-FAQ</a>]</span>. The
 presenters said ML-DSA-87 was used for testing and that its use was not
 a product decision. They considered DTLS 1.3 the shortest migration path
 because current releases supported it, and proposed pre-staging
 certificates on the SD-WAN manager to keep chains out of the live
-handshake.<a href="#section-4.4-4" class="pilcrow">¶</a></p>
-<p id="section-4.4-5">One participant asked whether retransmission timers were driving the
+handshake.<a href="#section-4.4-5" class="pilcrow">¶</a></p>
+<p id="section-4.4-6">One participant asked whether retransmission timers were driving the
 handshake times under loss and suggested tuning them when the link's
 characteristics were known, adding later that published comparisons of
 virtual private network (VPN) protocols had mostly measured their
@@ -2689,15 +2710,16 @@ default timer settings. The Cisco presenters said the initial timer was
 about one second and that they would look at tuning. Another participant
 described tuning as difficult on long-delay SD-WAN links, agreed with a
 participant who advised moving to DTLS 1.3 first, and said timeout
-questions remained in every protocol, including TCP.<a href="#section-4.4-5" class="pilcrow">¶</a></p>
-<p id="section-4.4-6">After a move to DTLS 1.3, the routers would still hold the classical
+questions remained in every protocol, including TCP.<a href="#section-4.4-6" class="pilcrow">¶</a></p>
+<p id="section-4.4-7">After a move to DTLS 1.3, the routers would still hold the classical
 certificates built into them at the factory. Cisco's paper says those
 certificates cannot be replaced and the routers holding them will be in
 service for 7 to 10 years <span>[<a href="#PAPER-S31" class="cite xref">PAPER-S31</a>]</span>. The presenters said classical
 and post-quantum identities might coexist until about 2035 because a
 complete hardware refresh by 2030 was impossible. The paper says that if
 attackers can forge a controller identity, "they are handed the fabric"
-(the whole SD-WAN network) <span>[<a href="#PAPER-S31" class="cite xref">PAPER-S31</a>]</span>. A participant asked how
+(the whole SD-WAN network) <span>[<a href="#PAPER-S31" class="cite xref">PAPER-S31</a>]</span>.<a href="#section-4.4-7" class="pilcrow">¶</a></p>
+<p id="section-4.4-8">A participant asked how
 downgrade is prevented, and said that after a cryptographically relevant
 quantum computer exists an attacker can forge a classical certificate
 and spoof a controller, a downgrade path that remains until every node
@@ -2706,29 +2728,29 @@ attack would become possible once such a computer existed while
 classical identities were still accepted. Participants did not resolve
 how to handle the period in which classical and post-quantum identities
 would coexist, or who would be responsible for shared definitions of
-post-quantum readiness.<a href="#section-4.4-6" class="pilcrow">¶</a></p>
+post-quantum readiness.<a href="#section-4.4-8" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-4.4-7.1">
-            <p id="section-4.4-7.1.1">The Verisign presenters reported that MTL signing took about a quarter
+<li class="normal" id="section-4.4-9.1">
+            <p id="section-4.4-9.1.1">The Verisign presenters reported that MTL signing took about a quarter
 as long as plain ML-DSA. Verisign planned a test server and sought
-resolver operators to measure resolver behavior and interoperability.<a href="#section-4.4-7.1.1" class="pilcrow">¶</a></p>
+resolver operators to measure resolver behavior and interoperability.<a href="#section-4.4-9.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.4-7.2">
-            <p id="section-4.4-7.2.1">A participant asked whether batching delays a DNS answer, and was told
-that MTL batching happens during provisioning, over zone updates.<a href="#section-4.4-7.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-4.4-9.2">
+            <p id="section-4.4-9.2.1">A participant asked whether batching delays a DNS answer, and was told
+that MTL batching happens during provisioning, over zone updates.<a href="#section-4.4-9.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.4-7.3">
-            <p id="section-4.4-7.3.1">In the simulation in Cisco's slides, at 3% loss with ML-DSA-87, 16.3%
+          <li class="normal" id="section-4.4-9.3">
+            <p id="section-4.4-9.3.1">In the simulation in Cisco's slides, at 3% loss with ML-DSA-87, 16.3%
 of DTLS 1.2 handshakes took more than 5 seconds, against 0.2% with
 DTLS 1.3 <span>[<a href="#CISCO-SDWAN-SLIDES" class="cite xref">CISCO-SDWAN-SLIDES</a>]</span>, and the presenters proposed moving to
 DTLS 1.3 before changing credentials. One participant said in the
-session, "Please don't do DTLS 1.2 and PQ."<a href="#section-4.4-7.3.1" class="pilcrow">¶</a></p>
+session, "Please don't do DTLS 1.2 and PQ."<a href="#section-4.4-9.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.4-7.4">
-            <p id="section-4.4-7.4.1">Pre-staging certificate chains could reduce handshake traffic
+          <li class="normal" id="section-4.4-9.4">
+            <p id="section-4.4-9.4.1">Pre-staging certificate chains could reduce handshake traffic
 <span>[<a href="#PAPER-S31" class="cite xref">PAPER-S31</a>]</span>. The Cisco presenters agreed in discussion that while
 classical factory identities remain accepted, an attacker who can
-forge one could impersonate a controller and take over the network.<a href="#section-4.4-7.4.1" class="pilcrow">¶</a></p>
+forge one could impersonate a controller and take over the network.<a href="#section-4.4-9.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -2755,22 +2777,24 @@ later using a landmark. A panelist knew of no enrollment protocol that
 handled that sequence: ACME can tell a client to try later but does not
 handle more than one certificate. The panelist added that batching may
 make issuance take about 1.2 seconds instead of 0.4, which breaks
-one-second timeouts. When a participant said SCEP remained a common
-enterprise enrollment path, the reply was that SCEP cannot move to post-quantum algorithms because its encryption assumes RSA keys. David
+one-second timeouts.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
+<p id="section-4.5-4">When a participant said SCEP remained a common
+enterprise enrollment path, the reply was that SCEP cannot move to post-quantum algorithms because its encryption assumes RSA keys.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
+<p id="section-4.5-5">David
 Benjamin described delivery of more than one certificate
 through CA enrollment, ACME clients, configuration layers, serving software, and TLS
-libraries, a pipeline he called under-invested.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
-<p id="section-4.5-4">The panel clarified that the log holds the full to-be-signed certificate
+libraries, a pipeline he called under-invested.<a href="#section-4.5-5" class="pilcrow">¶</a></p>
+<p id="section-4.5-6">The panel clarified that the log holds the full to-be-signed certificate
 data with each public key replaced by its hash, so a hash identifies an unrecognized key but a check for weak keys needs the full key. Gable later said a private MTC CA should
-probably keep full public keys for at least the lifetime of the system.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
-<p id="section-4.5-5">To deliver the landmarks needed for smaller certificates, a panelist
+probably keep full public keys for at least the lifetime of the system.<a href="#section-4.5-6" class="pilcrow">¶</a></p>
+<p id="section-4.5-7">To deliver the landmarks needed for smaller certificates, a panelist
 favored an operating system (OS) service, while a participant argued
 that applications could fetch the landmarks themselves. Deployments
 seeking transparency or reduced HSM work would mostly use standalone
 certificates, another panelist expected. Viktor Dukhovni distinguished
 browsers that reuse landmarks from applications that open one connection
-and need neither transparency nor the landmark optimization.<a href="#section-4.5-5" class="pilcrow">¶</a></p>
-<p id="section-4.5-6">Gable said landmarks are easier with client authentication, where
+and need neither transparency nor the landmark optimization.<a href="#section-4.5-7" class="pilcrow">¶</a></p>
+<p id="section-4.5-8">Gable said landmarks are easier with client authentication, where
 relying parties are few and controlled, than with browsers in the Web
 PKI: a factory could sign about 100,000 device certificates in one tree,
 declare a landmark, and give it to the relying party. In the enterprise
@@ -2781,30 +2805,30 @@ issuance or the worst. In the same session, Tirumaleswar Reddy.K of
 Nokia said MTCs for client certificates were not useful for reaching
 internal enterprise services and were mostly for EAP, where mutual
 authentication means that landmark certificates on both sides shrink the
-handshake and cut round trips.<a href="#section-4.5-6" class="pilcrow">¶</a></p>
-<p id="section-4.5-7">Wang said work on audit criteria had started. Gable said security
+handshake and cut round trips.<a href="#section-4.5-8" class="pilcrow">¶</a></p>
+<p id="section-4.5-9">Wang said work on audit criteria had started. Gable said security
 requirements largely carry over, while interoperability requirements
 such as object identifiers, encodings, and extensions need changes:
-WebTrust lists four allowed algorithms, none of them post-quantum.<a href="#section-4.5-7" class="pilcrow">¶</a></p>
+WebTrust lists four allowed algorithms, none of them post-quantum.<a href="#section-4.5-9" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-4.5-8.1">
-            <p id="section-4.5-8.1.1">Gable explained that an MTC log needs a single writer so that restarts
-and replicas do not sign conflicting root hashes.<a href="#section-4.5-8.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-4.5-10.1">
+            <p id="section-4.5-10.1.1">Gable explained that an MTC log needs a single writer so that restarts
+and replicas do not sign conflicting root hashes.<a href="#section-4.5-10.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.5-8.2">
-            <p id="section-4.5-8.2.1">A panelist expected deployments seeking transparency or reduced HSM
+          <li class="normal" id="section-4.5-10.2">
+            <p id="section-4.5-10.2.1">A panelist expected deployments seeking transparency or reduced HSM
 work to use mostly standalone certificates without depending on
-landmark delivery.<a href="#section-4.5-8.2.1" class="pilcrow">¶</a></p>
+landmark delivery.<a href="#section-4.5-10.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.5-8.3">
-            <p id="section-4.5-8.3.1">A panelist knew of no enrollment protocol that handled one request
+          <li class="normal" id="section-4.5-10.3">
+            <p id="section-4.5-10.3.1">A panelist knew of no enrollment protocol that handled one request
 yielding a standalone certificate and a later, smaller
-landmark-relative certificate.<a href="#section-4.5-8.3.1" class="pilcrow">¶</a></p>
+landmark-relative certificate.<a href="#section-4.5-10.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.5-8.4">
-            <p id="section-4.5-8.4.1">Dukhovni noted that landmarks help where a relying party such as a
+          <li class="normal" id="section-4.5-10.4">
+            <p id="section-4.5-10.4.1">Dukhovni noted that landmarks help where a relying party such as a
 browser reuses them across connections, adding that MTC is unnecessary
-when neither landmark optimization nor transparency is needed.<a href="#section-4.5-8.4.1" class="pilcrow">¶</a></p>
+when neither landmark optimization nor transparency is needed.<a href="#section-4.5-10.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -2902,7 +2926,8 @@ mandate.<a href="#section-4.6-9.4.1" class="pilcrow">¶</a></p>
 <p id="section-4.7-1">Chainguard's paper reports a private ML-DSA-87 CA in operation,
 with the company's services behind it upgraded to support ML-DSA <span>[<a href="#PAPER-S49" class="cite xref">PAPER-S49</a>]</span>.
 However, no participant in the enterprise session reported a post-quantum
-enterprise PKI in production. John Gray said Entrust had
+enterprise PKI in production.<a href="#section-4.7-1" class="pilcrow">¶</a></p>
+<p id="section-4.7-2">John Gray said Entrust had
 supported classical root rollover for about 20 years, using the
 old-with-new and new-with-old link certificates of the Certificate
 Management Protocol <span>[<a href="#RFC4210" class="cite xref">RFC4210</a>]</span> (since obsoleted by <span>[<a href="#RFC9810" class="cite xref">RFC9810</a>]</span>), but
@@ -2910,17 +2935,18 @@ participants expected parallel classical and post-quantum hierarchies
 for years, because clients updated unevenly and did not all implement
 rollover. One participant said of a classical root that signs a
 post-quantum one, "The thing that you're rooting is the thing that's
-about to die." Where TLS stacks lacked ML-DSA, Entrust carried
+about to die."<a href="#section-4.7-2" class="pilcrow">¶</a></p>
+<p id="section-4.7-3">Where TLS stacks lacked ML-DSA, Entrust carried
 post-quantum client authentication inside classical TLS, and Gray said
 that with the workaround one identity held both ML-DSA and RSA keys and
-some users had about three key pairs.<a href="#section-4.7-1" class="pilcrow">¶</a></p>
-<p id="section-4.7-2">A paper by Panos Kampanakis and Viktor Dukhovni reports tests of
+some users had about three key pairs.<a href="#section-4.7-3" class="pilcrow">¶</a></p>
+<p id="section-4.7-4">A paper by Panos Kampanakis and Viktor Dukhovni reports tests of
 cross-signed chains in OpenSSL, s2n-tls, and nginx (using OpenSSL). Each
 server chose a chain by the public key of the leaf certificate and did
 not honor the signature algorithms the client advertised for the
 certificates above it, so a client that advertised only ECDSA could be
-sent a post-quantum intermediate and fail to authenticate <span>[<a href="#PAPER-S23" class="cite xref">PAPER-S23</a>]</span>.<a href="#section-4.7-2" class="pilcrow">¶</a></p>
-<p id="section-4.7-3">A paper by Tirumaleswar Reddy.K of Nokia and Hannes Tschofenig of the
+sent a post-quantum intermediate and fail to authenticate <span>[<a href="#PAPER-S23" class="cite xref">PAPER-S23</a>]</span>.<a href="#section-4.7-4" class="pilcrow">¶</a></p>
+<p id="section-4.7-5">A paper by Tirumaleswar Reddy.K of Nokia and Hannes Tschofenig of the
 University of the Bundeswehr Munich describes two "migration gates" in
 enterprise and mobile networks that no protocol change removes
 <span>[<a href="#PAPER-S44" class="cite xref">PAPER-S44</a>]</span>. The first is set at manufacture: a device made today with
@@ -2932,25 +2958,25 @@ migration. The second is the trust anchor. The operator and the device
 each have to trust the other side's post-quantum CA: enrollment fails
 when one side presents a certificate chain the other does not yet
 recognize, and some constrained devices cannot update their trust anchor
-at all.<a href="#section-4.7-3" class="pilcrow">¶</a></p>
-<p id="section-4.7-4">The paper adds that a larger chain can make an IKEv2 or EAP exchange
+at all.<a href="#section-4.7-5" class="pilcrow">¶</a></p>
+<p id="section-4.7-6">The paper adds that a larger chain can make an IKEv2 or EAP exchange
 fail outright: when one fragment is lost, IKEv2 retransmits the whole
 fragmented message after the retransmission timer expires, and existing
 EAP implementations limit how much certificate data they can carry
-<span>[<a href="#PAPER-S44" class="cite xref">PAPER-S44</a>]</span>.<a href="#section-4.7-4" class="pilcrow">¶</a></p>
-<p id="section-4.7-5">The paper also says that ML-DSA signing needs substantially more working
+<span>[<a href="#PAPER-S44" class="cite xref">PAPER-S44</a>]</span>.<a href="#section-4.7-6" class="pilcrow">¶</a></p>
+<p id="section-4.7-7">The paper also says that ML-DSA signing needs substantially more working
 memory than verification: "Firmware can add an algorithm, but it cannot
 add the memory or processing power the hardware does not have." It says
 that a network operator cannot disable the classical authentication path
 until every device that still depends on it has been upgraded,
-reconfigured, or retired <span>[<a href="#PAPER-S44" class="cite xref">PAPER-S44</a>]</span>.<a href="#section-4.7-5" class="pilcrow">¶</a></p>
-<p id="section-4.7-6">Netflix's paper states that moving its protocols to post-quantum
+reconfigured, or retired <span>[<a href="#PAPER-S44" class="cite xref">PAPER-S44</a>]</span>.<a href="#section-4.7-7" class="pilcrow">¶</a></p>
+<p id="section-4.7-8">Netflix's paper states that moving its protocols to post-quantum
 authentication "is not a substitution problem" and describes reducing
 the number of required signatures. Where non-repudiation is unnecessary
 and the threat model permits, Netflix prefers authentication based on
 key derivation with HMAC or authenticated encryption with associated
-data (AEAD), trading one set of guarantees for another <span>[<a href="#PAPER-S17" class="cite xref">PAPER-S17</a>]</span>.
-Ian McDiarmid-Sterling of Netflix said signing everything had let
+data (AEAD), trading one set of guarantees for another <span>[<a href="#PAPER-S17" class="cite xref">PAPER-S17</a>]</span>.<a href="#section-4.7-8" class="pilcrow">¶</a></p>
+<p id="section-4.7-9">Ian McDiarmid-Sterling of Netflix said signing everything had let
 Netflix treat device types uniformly, and that the costs of post-quantum
 signatures and of HSMs changed whether that uniformity was worth it.
 McDiarmid-Sterling said that in giving up that uniformity Netflix took
@@ -2958,23 +2984,23 @@ on complexity and had to handle devices according to their guarantees.
 Asked by Dukhovni whether the approach reinvented Kerberos,
 McDiarmid-Sterling said the protocol loosely resembled TLS with
 pre-shared keys (TLS-PSK) and Kerberos, and that owning both client and
-server avoided the issues discussed that day.<a href="#section-4.7-6" class="pilcrow">¶</a></p>
-<p id="section-4.7-7">Many identity systems used signatures because they were easy, one
+server avoided the issues discussed that day.<a href="#section-4.7-9" class="pilcrow">¶</a></p>
+<p id="section-4.7-10">Many identity systems used signatures because they were easy, one
 participant said, arguing that where third-party validation was
 unnecessary, HMAC and the identity provider's introspection API might
 fit better than ML-DSA or composites. Another participant asked whether
 a server that both issues and validates a JSON Web Token (JWT) should
 use HMAC or AEAD instead of ML-DSA, noting that two microservices would
-need the symmetric secret where only one would need a signing key.<a href="#section-4.7-7" class="pilcrow">¶</a></p>
-<p id="section-4.7-8">A participant replied that a service that needs to read a token's claims
+need the symmetric secret where only one would need a signing key.<a href="#section-4.7-10" class="pilcrow">¶</a></p>
+<p id="section-4.7-11">A participant replied that a service that needs to read a token's claims
 may not be trusted with the key that checks them. A participant recalled
 a symmetric OAuth design that had Amazon's support before post-quantum
 cryptography and was dropped because public key was simpler, and said
 LoRaWAN- and Sigfox-class radios might need symmetric cryptography.
 Another participant raised the difficulty of provisioning pre-shared
 keys, and another reported that at least one country's migration
-regulation rejected a switch to symmetric-only authentication.<a href="#section-4.7-8" class="pilcrow">¶</a></p>
-<p id="section-4.7-9">Two vendors had already shipped firmware signing that combines a
+regulation rejected a switch to symmetric-only authentication.<a href="#section-4.7-11" class="pilcrow">¶</a></p>
+<p id="section-4.7-12">Two vendors had already shipped firmware signing that combines a
 classical signature with LMS. The roots in one vendor's personal
 computers and printers cannot change, and some of the other's customers
 do not allow the field updates needed to retire the classical
@@ -2982,25 +3008,25 @@ signatures. A speaker for that second vendor said LMS is the backup if a
 cryptographically relevant quantum computer appears. One participant
 said that in such a hybrid, mishandling an LMS key, for example by
 reusing a leaf, is less of an emergency than with LMS alone: "You don't
-need to panic this morning. You can panic next week."<a href="#section-4.7-9" class="pilcrow">¶</a></p>
-<p id="section-4.7-10">Drawing on conversations with banks, a participant asked about
+need to panic this morning. You can panic next week."<a href="#section-4.7-12" class="pilcrow">¶</a></p>
+<p id="section-4.7-13">Drawing on conversations with banks, a participant asked about
 conventional ML-DSA certificates in the browser root store alongside MTCs. David Benjamin asked which serving infrastructure would break, and the participant planned to return with specifics on which infrastructure the banks meant. Another participant noted that a bank running its own
 PKI installs its own anchor and expects no Certificate Transparency, so
 the question splits into whether validation software will accept the
 bank's own certificates and what the bank can buy. The question bears on
-the private-PKI gaps also noted in <a href="#area-mtc" class="auto internal xref">Section 4.5</a>.<a href="#section-4.7-10" class="pilcrow">¶</a></p>
-<p id="section-4.7-11">John Mattsson estimated that a mutually authenticated ML-DSA and ML-KEM
+the private-PKI gaps also noted in <a href="#area-mtc" class="auto internal xref">Section 4.5</a>.<a href="#section-4.7-13" class="pilcrow">¶</a></p>
+<p id="section-4.7-14">John Mattsson estimated that a mutually authenticated ML-DSA and ML-KEM
 exchange on a constrained radio requires a minimum of about 6,400 bytes, without stating parameter sets. With KEM-based authentication and
 FN-DSA, his estimate was about 3,000 bytes, still too much for networks
-that may transmit only a few hundred bytes per hour.<a href="#section-4.7-11" class="pilcrow">¶</a></p>
-<p id="section-4.7-12">Participants reported web application firewalls rejecting new values in
+that may transmit only a few hundred bytes per hour.<a href="#section-4.7-14" class="pilcrow">¶</a></p>
+<p id="section-4.7-15">Participants reported web application firewalls rejecting new values in
 TLS's signature_algorithms_cert extension, through filters written after
 a TLS stack crashed on an unknown signature algorithm. They suggested
 sending GREASE values <span>[<a href="#RFC8701" class="cite xref">RFC8701</a>]</span> in that extension, which they said the
 original GREASE rollout had not covered. Participants saw no sense in
 adding post-quantum authentication to TLS 1.0, because upgrading TLS 1.0
-clients to TLS 1.3 first would be less work.<a href="#section-4.7-12" class="pilcrow">¶</a></p>
-<p id="section-4.7-13">One participant argued that hybrids gave operators time to respond to
+clients to TLS 1.3 first would be less work.<a href="#section-4.7-15" class="pilcrow">¶</a></p>
+<p id="section-4.7-16">One participant argued that hybrids gave operators time to respond to
 severe implementation bugs, while another considered mistaken trust
 decisions likelier than algorithm failures and argued that hybrids would
 not fix them unless two CAs attest to the same thing. Mattsson said that
@@ -3011,29 +3037,29 @@ regulatory acceptance he called uncertain. Participants left unresolved
 whether deprecating one component deprecated the composite under the
 European Union's Agreed Cryptographic Mechanisms (ACM) text, and sought
 a decision guide that distinguished subject changes, issuer changes, and
-different issuing CAs.<a href="#section-4.7-13" class="pilcrow">¶</a></p>
+different issuing CAs.<a href="#section-4.7-16" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-4.7-14.1">
-            <p id="section-4.7-14.1.1">Gray said that about 20 years after Entrust introduced
+<li class="normal" id="section-4.7-17.1">
+            <p id="section-4.7-17.1.1">Gray said that about 20 years after Entrust introduced
 link-certificate rollover, some clients still did not implement it.
 His alternative was a parallel PKI and an operation to move users to
-it.<a href="#section-4.7-14.1.1" class="pilcrow">¶</a></p>
+it.<a href="#section-4.7-17.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.7-14.2">
-            <p id="section-4.7-14.2.1">Where TLS stacks lacked ML-DSA support, Entrust used application-layer
+          <li class="normal" id="section-4.7-17.2">
+            <p id="section-4.7-17.2.1">Where TLS stacks lacked ML-DSA support, Entrust used application-layer
 authentication, Gray said, and some users managed about three key
-pairs.<a href="#section-4.7-14.2.1" class="pilcrow">¶</a></p>
+pairs.<a href="#section-4.7-17.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.7-14.3">
-            <p id="section-4.7-14.3.1">Even with KEM-based authentication and FN-DSA, Mattsson estimated a
+          <li class="normal" id="section-4.7-17.3">
+            <p id="section-4.7-17.3.1">Even with KEM-based authentication and FN-DSA, Mattsson estimated a
 mutually authenticated exchange at about 3,000 bytes, which was still
-too large for radios that send only a few hundred bytes per hour.<a href="#section-4.7-14.3.1" class="pilcrow">¶</a></p>
+too large for radios that send only a few hundred bytes per hour.<a href="#section-4.7-17.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.7-14.4">
-            <p id="section-4.7-14.4.1">Participants disputed whether composites give operators time to
+          <li class="normal" id="section-4.7-17.4">
+            <p id="section-4.7-17.4.1">Participants disputed whether composites give operators time to
 recover from implementation bugs or fail to protect against a bad CA
 trust decision, and left open whether deprecating one component
-invalidates the composite under regulation.<a href="#section-4.7-14.4.1" class="pilcrow">¶</a></p>
+invalidates the composite under regulation.<a href="#section-4.7-17.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
