@@ -1064,7 +1064,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sullivan &amp; Rosomakho</td>
-<td class="center">Expires 9 June 2027</td>
+<td class="center">Expires 11 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1077,12 +1077,12 @@ svg {
 <dd class="internet-draft">draft-iab-pqws-report-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-06" class="published">6 December 2026</time>
+<time datetime="2026-12-08" class="published">8 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-11">11 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1145,7 +1145,7 @@ positions.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 11 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1629,22 +1629,20 @@ two post-quantum algorithms, which these terms do not cover
 group <span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>, described here as it
 stood in October 2026. The issuing CA logs a batch of certificate
 contents, with each public key replaced by its hash, and signs the
-head of the resulting tree. In its standalone form, a certificate
-carries the subject data and public key, an inclusion proof, and the
-CA's signature over the tree head, so one signature covers a batch.<a href="#section-1.3-1.22.1" class="pilcrow">¶</a></p>
+head of the resulting tree.<a href="#section-1.3-1.22.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-1.3-1.23">Landmark and standalone certificate</dt>
           <dd style="margin-left: 1.5em" id="section-1.3-1.24">
             <p id="section-1.3-1.24.1">A landmark is a point in a CA's issuance log that the CA allocates
-periodically, and relying parties receive in advance, through an
-update channel, the hashes of the subtrees that landmarks define. A
-relying party holding those hashes can accept the certificate data,
-public key, and inclusion proof without any signature from the CA or
-from a cosigner (a service that signs views of the CA's issuance log),
-which is what makes these certificates small. A certificate in that
-form is called landmark-relative, and it is usable only with a relying
-party that has the up-to-date predistributed log information
+periodically. Relying parties receive in advance, through an update
+channel, the hashes of the subtrees that landmarks define. A relying
+party holding those hashes can accept the certificate data, public
+key, and inclusion proof without any signature from the CA or from a
+cosigner (a service that signs views of the CA's issuance log), which
+is what makes these certificates small. A certificate in that form is
+called landmark-relative, and it is usable only with a relying party
+that has the up-to-date predistributed log information
 <span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>. A standalone certificate
 carries the CA signature and the cosignatures that relying-party
 policy requires, and is the fallback when the relying party has no
@@ -1926,10 +1924,10 @@ check its signatures can. In a negotiated protocol such as TLS, a server
 can hold classical and post-quantum certificates and give each client
 the one it understands. Firmware, cards, and documents give the signer
 no such choice. npm's paper says the registry would probably wait at
-least 12 months after publishing post-quantum-capable npm clients for
-people to adopt them before it begins offering post-quantum signed
-packages <span>[<a href="#PAPER-S15" class="cite xref">PAPER-S15</a>]</span>, and D-Trust put reader PKIs and backends ahead
-of identity cards in its migration order <span>[<a href="#DTRUST-SLIDES" class="cite xref">DTRUST-SLIDES</a>]</span>.<a href="#section-3.2.1-1" class="pilcrow">¶</a></p>
+least 12 months for people to adopt a client that can verify
+post-quantum signatures before it offers them <span>[<a href="#PAPER-S15" class="cite xref">PAPER-S15</a>]</span>, and D-Trust
+put reader PKIs and backends ahead of identity cards in its migration
+order <span>[<a href="#DTRUST-SLIDES" class="cite xref">DTRUST-SLIDES</a>]</span>.<a href="#section-3.2.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.2.1-2">The previous algorithm transition is still incomplete. One participant
 said Let's Encrypt still issues certificates for RSA keys from its RSA
 hierarchy and certificates for ECDSA keys from its ECDSA hierarchy,
@@ -2253,9 +2251,9 @@ was to ask the authors what they intended.<a href="#section-3.4-2" class="pilcro
 authorities decide what remains acceptable, and that one health
 infrastructure meant to move from RSA-2048 to RSA-3072 years earlier had
 moved only in 2026.<a href="#section-3.4-3" class="pilcrow">¶</a></p>
-<p id="section-3.4-4">Netflix's McDiarmid-Sterling said that divergent standards are the
-problem, that regulatory regimes may not overlap, and that the United
-States National Security Agency (NSA) says no hybrid while somebody else
+<p id="section-3.4-4">Netflix's McDiarmid-Sterling said that divergent standards are the cost,
+that regulatory regimes may not overlap, and that the United States
+National Security Agency (NSA) says no hybrid while somebody else
 requires it. A participant said industry wants fewer options, because a
 vendor that serves many countries faces high costs from conflicting
 policies. McDiarmid-Sterling said the aim should be convergence even if
@@ -2412,9 +2410,9 @@ forged one, since both lack the added signature, and suggested
 issuance-date cutoffs and physical features. A cutoff helps only if
 something other than the card's classical signature authenticates the
 issuance date, because anyone who can forge that signature can also
-forge an earlier date. They also left open whether credentials should
-become purely post-quantum or remain hybrid and how deprecating one
-component affects a composite's acceptance. A question about whether
+forge an earlier date. Participants also left open whether credentials
+should become purely post-quantum or remain hybrid and how deprecating
+one component affects a composite's acceptance. A question about whether
 composites of two post-quantum algorithms would follow got no definite
 answer.<a href="#section-4.1-5" class="pilcrow">¶</a></p>
 <p id="section-4.1-6">Participants reported that composites had not yet been certified. They
@@ -2752,15 +2750,17 @@ reported missing monitoring tools for private MTC deployments.<a href="#section-
 certificate, but a second, smaller certificate can be produced hours
 later using a landmark. A panelist knew of no enrollment protocol that
 handled that sequence: ACME can tell a client to try later but does not
-handle more than one certificate. The MTC draft proposes an ACME
-extension under which the server links the landmark-relative certificate
-from the standalone certificate's response and serves it once it is
-ready <span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>. The panelist added that
-batching may make issuance take about 1.2 seconds instead of 0.4, which
-breaks one-second timeouts.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
+handle more than one certificate. The panelist added that batching may
+make issuance take about 1.2 seconds instead of 0.4, which breaks
+one-second timeouts. The MTC draft proposes an ACME extension under
+which the server links the landmark-relative certificate from the
+standalone certificate's response and serves it once it is ready
+<span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
 <p id="section-4.5-4">When a participant said SCEP remained a common enterprise enrollment
-path, the reply was that SCEP cannot easily move to post-quantum
-algorithms because its encryption assumes RSA keys.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
+path, the reply was that SCEP cannot move to post-quantum algorithms
+because its encryption assumes RSA keys. The SCEP specification
+<span>[<a href="#RFC8894" class="cite xref">RFC8894</a>]</span> defines password-based encryption for a recipient whose key
+cannot encrypt, such as an ECDSA key.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
 <p id="section-4.5-5">David Benjamin described delivery of more than one certificate through
 CA enrollment, ACME clients, configuration layers, serving software, and
 TLS libraries, a pipeline he called under-invested.<a href="#section-4.5-5" class="pilcrow">¶</a></p>
@@ -2840,18 +2840,19 @@ with a server. This preflight proposal uses a DNS-published short-lived
 KEM public key and its MTC to authenticate the server implicitly through
 KEM decapsulation, omitting Certificate and CertificateVerify messages
 and allowing early data without making DNS an authentication dependency
-<span>[<a href="#PAPER-S47" class="cite xref">PAPER-S47</a>]</span>. Asked about forward secrecy, Jackson said that early
-data, encrypted under a key derived from the DNS-published key, is only
-as strong as that seven-day key, while the rest of the connection keeps
-forward secrecy as today. A participant warned that if that seven-day
-credential were CA-issued, a renewal that failed over a three-day
-weekend would cause a site outage.<a href="#section-4.6-4" class="pilcrow">¶</a></p>
+<span>[<a href="#PAPER-S47" class="cite xref">PAPER-S47</a>]</span>. When a participant asked about the forward secrecy of
+early data, the reply was that it is limited by the seven-day lifetime
+of the DNS-published key, while the rest of the connection keeps forward
+secrecy as today. A participant warned that if that seven-day credential
+were CA-issued, a renewal that failed over a three-day weekend would
+cause a site outage.<a href="#section-4.6-4" class="pilcrow">¶</a></p>
 <p id="section-4.6-5">Jackson said Benjamin's CA-based migration plan protects a site only
 once every client removes classical CAs, and costs servers about 5 KB
-more per chain, which makes it hard to justify at the start. Benjamin
-estimated that Certificate Transparency logs would grow about tenfold
-with conventional ML-DSA certificates and shrink to about one tenth of
-their current size with MTCs.<a href="#section-4.6-5" class="pilcrow">¶</a></p>
+more per chain, which makes it hard to justify at the start. Answering a
+question about browser root stores, Benjamin estimated that Certificate
+Transparency logs would grow about tenfold with conventional ML-DSA
+certificates and shrink to about one tenth of their current size with
+MTCs.<a href="#section-4.6-5" class="pilcrow">¶</a></p>
 <p id="section-4.6-6">When one participant asked why the opt-out state could not be final for
 a low-value site whose threat model has no active attacker, another
 replied that the choice is not the server operator's alone, because
@@ -3352,10 +3353,11 @@ after installing a post-quantum root. They proposed a fast channel to
 distribute verification policy and make post-quantum verification
 authoritative after a period with classical and post-quantum signatures
 in parallel, and left its mechanism open.<a href="#section-6-7" class="pilcrow">¶</a></p>
-<p id="section-6-8">Participants said that MTC still required operational experience and
-better tooling, particularly around single-writer logs, suitable HSMs,
-mirror synchronization, landmark distribution, enrollment that returned
-certificates at different times, and private-PKI monitoring tools.<a href="#section-6-8" class="pilcrow">¶</a></p>
+<p id="section-6-8">Participants said that MTC operation still needed single-writer logs,
+HSMs that sign ML-DSA, mirror synchronization, landmark distribution,
+enrollment that returns a second certificate later for the same request,
+private-PKI monitoring tools, and ways to test that a CA works
+correctly.<a href="#section-6-8" class="pilcrow">¶</a></p>
 <p id="section-6-9">Participants proposed segmenting devices that could not upgrade and
 treating their traffic as cleartext, while protecting upgraded segments
 against downgrade. They also proposed guidance that coding agents could
