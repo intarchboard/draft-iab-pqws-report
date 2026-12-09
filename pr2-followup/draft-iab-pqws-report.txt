@@ -5,7 +5,7 @@
 Internet Architecture Board                                  N. Sullivan
 Internet-Draft                                                          
 Intended status: Informational                              Y. Rosomakho
-Expires: 11 June 2027                                    8 December 2026
+Expires: 12 June 2027                                    9 December 2026
 
 
   Report from the IAB Workshop on Accelerating the Deployment of Post-
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 June 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -1136,14 +1136,11 @@ Table of Contents
    Where a hash-based signature is added to identity cards, participants
    left open how a verifier could tell a legitimate older card from a
    forged one, since both lack the added signature, and suggested
-   issuance-date cutoffs and physical features.  A cutoff helps only if
-   something other than the card's classical signature authenticates the
-   issuance date, because anyone who can forge that signature can also
-   forge an earlier date.  Participants also left open whether
-   credentials should become purely post-quantum or remain hybrid and
-   how deprecating one component affects a composite's acceptance.  A
-   question about whether composites of two post-quantum algorithms
-   would follow got no definite answer.
+   issuance-date cutoffs and physical features.  Participants also left
+   open whether credentials should become purely post-quantum or remain
+   hybrid and how deprecating one component affects a composite's
+   acceptance.  A question about whether composites of two post-quantum
+   algorithms would follow got no definite answer.
 
    Participants reported that composites had not yet been certified.
    They said that some governments insist on Brainpool curves rather
@@ -2090,9 +2087,12 @@ Table of Contents
    public verifiability (Section 4.7).  Participants proposed treating
    traffic from unupgradable devices as cleartext (Section 3.2).  When a
    hash-based signature is added to identity cards, a forged card and a
-   legitimate older one both lack it (Section 4.1).  Two implementations
-   with separate signatures did not verify both component signatures
-   (Section 4.7).
+   legitimate older one both lack it (Section 4.1).  An issuance-date
+   cutoff helps only if something other than the card's classical
+   signature authenticates the issuance date, because anyone who can
+   forge that signature can also forge an earlier date.  Two
+   implementations with separate signatures did not verify both
+   component signatures (Section 4.7).
 
    Every figure and estimate in this report is as a participant or a
    paper reported it.  The workshop did not verify them, and it did not
