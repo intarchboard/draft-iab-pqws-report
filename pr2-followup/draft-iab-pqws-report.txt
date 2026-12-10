@@ -5,7 +5,7 @@
 Internet Architecture Board                                  N. Sullivan
 Internet-Draft                                                          
 Intended status: Informational                              Y. Rosomakho
-Expires: 12 June 2027                                    9 December 2026
+Expires: 13 June 2027                                   10 December 2026
 
 
   Report from the IAB Workshop on Accelerating the Deployment of Post-
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 12 June 2027.
+   This Internet-Draft will expire on 13 June 2027.
 
 Copyright Notice
 
@@ -1481,9 +1481,7 @@ Table of Contents
 
    When a participant said SCEP remained a common enterprise enrollment
    path, the reply was that SCEP cannot move to post-quantum algorithms
-   because its encryption assumes RSA keys.  The SCEP specification
-   [RFC8894] defines password-based encryption for a recipient whose key
-   cannot encrypt, such as an ECDSA key.
+   because its encryption assumes RSA keys.
 
    David Benjamin described delivery of more than one certificate
    through CA enrollment, ACME clients, configuration layers, serving
@@ -2062,37 +2060,17 @@ Table of Contents
    without resolving the choices that participants disputed.
    Participants described downgrade paths available to an attacker able
    to forge classical signatures until verifiers stop accepting
-   classical credentials alongside post-quantum credentials.  The
-   enterprise session examined whether hybrids give deployments useful
-   recovery time after implementation failures, and how their costs
-   depend on replacement schedules.
-
-   The MTC discussion identified the risk of a log signing conflicting
-   tree heads after concurrent writers or automatic restarts.  The body
-   describes three other risks.  The private key of a stateful hash-
-   based signature scheme carries signing state that must never be
-   reused (Section 1.3, Section 4.3).  KEM-based authentication is
-   repudiable, so a transcript is no evidence to a third party that the
-   peer took part (Section 1.3).  One archive deployment kept its ML-DSA
-   signing keys at a cloud key service's software protection level,
-   without hardware protection [PAPER-S38] (Section 4.2).
-
-   The body of this report describes several failure modes and changes
-   in protection.  With an opt-out certificate, a server that keeps its
-   classical key remains exposed to an attacker able to forge classical
-   signatures (Section 4.6).  Entrust implemented post-quantum client
-   authentication in the application layer inside classical TLS
-   (Section 4.7).  Netflix moved device protocols that do not need non-
-   repudiation from signatures to a shared-secret HMAC, which gives up
-   public verifiability (Section 4.7).  Participants proposed treating
-   traffic from unupgradable devices as cleartext (Section 3.2).  When a
+   classical credentials alongside post-quantum credentials.  When a
    hash-based signature is added to identity cards, a forged card and a
    legitimate older one both lack it (Section 4.1).  An issuance-date
    cutoff helps only if something other than the card's classical
    signature authenticates the issuance date, because anyone who can
-   forge that signature can also forge an earlier date.  Two
-   implementations with separate signatures did not verify both
-   component signatures (Section 4.7).
+   forge that signature can also forge an earlier date.
+
+   Section 4.5 records the reply that SCEP cannot move to post-quantum
+   algorithms because its encryption assumes RSA keys.  The SCEP
+   specification [RFC8894] defines password-based encryption for a
+   recipient whose key cannot encrypt, such as an ECDSA key.
 
    Every figure and estimate in this report is as a participant or a
    paper reported it.  The workshop did not verify them, and it did not

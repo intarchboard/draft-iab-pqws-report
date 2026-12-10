@@ -1064,7 +1064,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Sullivan &amp; Rosomakho</td>
-<td class="center">Expires 12 June 2027</td>
+<td class="center">Expires 13 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1077,12 +1077,12 @@ svg {
 <dd class="internet-draft">draft-iab-pqws-report-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-09" class="published">9 December 2026</time>
+<time datetime="2026-12-10" class="published">10 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-12">12 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-13">13 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1145,7 +1145,7 @@ positions.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 12 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 13 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2755,9 +2755,7 @@ standalone certificate's response and serves it once it is ready
 <span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
 <p id="section-4.5-4">When a participant said SCEP remained a common enterprise enrollment
 path, the reply was that SCEP cannot move to post-quantum algorithms
-because its encryption assumes RSA keys. The SCEP specification
-<span>[<a href="#RFC8894" class="cite xref">RFC8894</a>]</span> defines password-based encryption for a recipient whose key
-cannot encrypt, such as an ECDSA key.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
+because its encryption assumes RSA keys.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
 <p id="section-4.5-5">David Benjamin described delivery of more than one certificate through
 CA enrollment, ACME clients, configuration layers, serving software, and
 TLS libraries, a pipeline he called under-invested.<a href="#section-4.5-5" class="pilcrow">¶</a></p>
@@ -3379,38 +3377,19 @@ date (<a href="#area-embedded" class="auto internal xref">Section 4.2</a>, <a hr
 without resolving the choices that participants disputed. Participants
 described downgrade paths available to an attacker able to forge
 classical signatures until verifiers stop accepting classical
-credentials alongside post-quantum credentials. The enterprise session
-examined whether hybrids give deployments useful recovery time after
-implementation failures, and how their costs depend on replacement
-schedules.<a href="#section-7-1" class="pilcrow">¶</a></p>
-<p id="section-7-2">The MTC discussion identified the risk of a log signing conflicting tree
-heads after concurrent writers or automatic restarts. The body describes
-three other risks. The private key of a stateful hash-based signature
-scheme carries signing state that must never be reused (<a href="#terminology" class="auto internal xref">Section 1.3</a>,
-<a href="#area-code" class="auto internal xref">Section 4.3</a>). KEM-based authentication is repudiable, so a transcript
-is no evidence to a third party that the peer took part
-(<a href="#terminology" class="auto internal xref">Section 1.3</a>). One archive deployment kept its ML-DSA signing keys
-at a cloud key service's software protection level, without hardware
-protection <span>[<a href="#PAPER-S38" class="cite xref">PAPER-S38</a>]</span> (<a href="#area-embedded" class="auto internal xref">Section 4.2</a>).<a href="#section-7-2" class="pilcrow">¶</a></p>
-<p id="section-7-3">The body of this report describes several failure modes and changes in
-protection. With an opt-out certificate, a server that keeps its
-classical key remains exposed to an attacker able to forge classical
-signatures (<a href="#area-web" class="auto internal xref">Section 4.6</a>). Entrust implemented post-quantum client
-authentication in the application layer inside classical TLS
-(<a href="#area-enterprise" class="auto internal xref">Section 4.7</a>). Netflix moved device protocols that do not need
-non-repudiation from signatures to a shared-secret HMAC, which gives up
-public verifiability (<a href="#area-enterprise" class="auto internal xref">Section 4.7</a>). Participants proposed
-treating traffic from unupgradable devices as cleartext (<a href="#roots" class="auto internal xref">Section 3.2</a>).
-When a hash-based signature is added to identity cards, a forged card
-and a legitimate older one both lack it (<a href="#area-identity" class="auto internal xref">Section 4.1</a>). An
-issuance-date cutoff helps only if something other than the card's
-classical signature authenticates the issuance date, because anyone who
-can forge that signature can also forge an earlier date. Two
-implementations with separate signatures did not verify both component
-signatures (<a href="#area-enterprise" class="auto internal xref">Section 4.7</a>).<a href="#section-7-3" class="pilcrow">¶</a></p>
-<p id="section-7-4">Every figure and estimate in this report is as a participant or a paper
+credentials alongside post-quantum credentials. When a hash-based
+signature is added to identity cards, a forged card and a legitimate
+older one both lack it (<a href="#area-identity" class="auto internal xref">Section 4.1</a>). An issuance-date cutoff
+helps only if something other than the card's classical signature
+authenticates the issuance date, because anyone who can forge that
+signature can also forge an earlier date.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2"><a href="#area-mtc" class="auto internal xref">Section 4.5</a> records the reply that SCEP cannot move to post-quantum
+algorithms because its encryption assumes RSA keys. The SCEP
+specification <span>[<a href="#RFC8894" class="cite xref">RFC8894</a>]</span> defines password-based encryption for a
+recipient whose key cannot encrypt, such as an ECDSA key.<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-3">Every figure and estimate in this report is as a participant or a paper
 reported it. The workshop did not verify them, and it did not assess the
-security of ML-DSA, SLH-DSA, or any combiner.<a href="#section-7-4" class="pilcrow">¶</a></p>
+security of ML-DSA, SLH-DSA, or any combiner.<a href="#section-7-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
