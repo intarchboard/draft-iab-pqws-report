@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T08:51:05.796667+00:00",
+  "timestamp": "2026-12-10T11:50:18.860099+00:00",
   "repo": "intarchboard/draft-iab-pqws-report",
   "labels": [
     {
@@ -117,13 +117,13 @@
       "labels": [],
       "body": "Builds on #2 by Mike Ounsworth: his commit plus one follow-up commit. The follow-up fixes grammar and spelling (American), cites RFC 9261 for exported authenticators, removes a citation that the Netflix paper does not support, and keeps the notes' wording where a rewording changed what a speaker said.\n",
       "createdAt": "2026-12-06T00:19:17Z",
-      "updatedAt": "2026-12-06T03:42:36Z",
+      "updatedAt": "2026-12-09T00:51:55Z",
       "baseRepository": "intarchboard/draft-iab-pqws-report",
       "baseRefName": "main",
       "baseRefOid": "3c1f259452555d01bddb65521faa551cea5a64c4",
       "headRepository": "intarchboard/draft-iab-pqws-report",
       "headRefName": "pr2-followup",
-      "headRefOid": "5b79642cd92a83abaaaeba55e8c81dc396e59b7d",
+      "headRefOid": "a6fc403d7210901af9e9c035c89c1b00f4cfe1a1",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
