@@ -506,9 +506,9 @@ making post-quantum signatures fit into existing systems and the
 trade-offs of doing so ({{fit}}), and where requirements diverge
 ({{themes-diverging}}). {{areas}} says what stage each deployment area
 had reached and which obstacles it encountered. {{conclusions}} lists
-statements that the authors selected from the workshop record and the
-points on which participants did not agree. {{follow-on}} records what
-participants proposed to do next and what some advised against.
+statements selected from the workshop record and the points on which
+participants did not agree. {{follow-on}} records what participants
+proposed to do next and what some advised against.
 
 A reader new to post-quantum cryptography can start with the terminology
 in {{terminology}} and the four subsections of {{themes}}, which can be
@@ -1854,12 +1854,12 @@ different issuing CAs.
   trust decision, and left open whether deprecating one component
   invalidates the composite under regulation.
 
-# Conclusions {#conclusions}
+# Summary of Statements {#conclusions}
 
-The authors selected the statements below from the workshop record and
-arranged them in four lists, each statement ending with the section that
-carries its evidence. None was put to a vote, and none is a consensus or
-an IAB position.
+The statements below were selected from the workshop record and arranged
+in four lists, each statement ending with the section that carries its
+evidence. None was put to a vote, and none is a consensus or an IAB
+position.
 
 ## General Statements {#c-general}
 
