@@ -464,10 +464,11 @@ concerned deployment and operations rather than the specifications
 themselves. Among the exceptions that concerned a specification, a
 panelist knew of no enrollment protocol that returns a second
 certificate for the same request at a later time, which Merkle Tree
-Certificates with landmarks need and which the MTC draft proposes as an
-ACME extension ({{area-mtc}}), and {{RFC9881}} allows three ML-DSA
-private-key formats, a choice that some participants considered too late
-to reopen ({{area-embedded}}).
+Certificates with landmarks need ({{area-mtc}}), and {{RFC9881}} allows
+three ML-DSA private-key formats, a choice that some participants
+considered too late to reopen ({{area-embedded}}). For that second
+certificate, the MTC draft proposes an extension to the Automatic
+Certificate Management Environment (ACME) protocol.
 
 No participant reported a security issue in the implementations of
 ML-DSA or SLH-DSA, and Ericsson's paper calls the two algorithms the
@@ -637,7 +638,8 @@ Merkle Tree Certificate (MTC)
   group {{I-D.ietf-plants-merkle-tree-certs-07}}, described here as it
   stood in October 2026. The issuing CA adds each certificate's contents
   to an issuance log, with the public key replaced by its hash, and
-  signs checkpoints of that log.
+  signs checkpoints of that log, which record its number of entries and
+  root hash.
 
 Landmark and standalone certificate
 : A landmark is a point in a CA's issuance log that the CA allocates
@@ -1655,7 +1657,8 @@ WebTrust lists four allowed algorithms, none of them post-quantum.
 - A panelist knew of no enrollment protocol that handled one request
   yielding a standalone certificate and a later, smaller
   landmark-relative certificate. The MTC draft proposes an ACME
-  extension for it.
+  extension to return the later landmark-relative certificate for the
+  same request.
 - Dukhovni noted that landmarks help where a relying party such as a
   browser reuses them across connections, adding that MTC is unnecessary
   when neither landmark optimization nor transparency is needed.
