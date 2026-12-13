@@ -1277,7 +1277,7 @@ positions.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-summary-of-statements" class="internal xref">Summary of Statements</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-summary-of-statements-and-o" class="internal xref">Summary of Statements and Open Disagreements</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
                 <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-general-statements" class="internal xref">General Statements</a></p>
@@ -1432,9 +1432,10 @@ concerned deployment and operations rather than the specifications
 themselves. Among the exceptions that concerned a specification, a
 panelist knew of no enrollment protocol that returns a second
 certificate for the same request at a later time, which Merkle Tree
-Certificates with landmarks need (<a href="#area-mtc" class="auto internal xref">Section 4.5</a>), and <span>[<a href="#RFC9881" class="cite xref">RFC9881</a>]</span> allows
-three ML-DSA private-key formats, a choice that some participants
-considered too late to reopen (<a href="#area-embedded" class="auto internal xref">Section 4.2</a>).<a href="#section-1-7" class="pilcrow">¶</a></p>
+Certificates with landmarks need and which the MTC draft proposes as an
+ACME extension (<a href="#area-mtc" class="auto internal xref">Section 4.5</a>), and <span>[<a href="#RFC9881" class="cite xref">RFC9881</a>]</span> allows three ML-DSA
+private-key formats, a choice that some participants considered too late
+to reopen (<a href="#area-embedded" class="auto internal xref">Section 4.2</a>).<a href="#section-1-7" class="pilcrow">¶</a></p>
 <p id="section-1-8">No participant reported a security issue in the implementations of
 ML-DSA or SLH-DSA, and Ericsson's paper calls the two algorithms the
 only mature options for systems that must migrate by 2030 or 2031
@@ -1463,16 +1464,16 @@ longest to update. John Gray said Entrust had supported replacing a root
 using link certificates, in which the old root and the new root sign
 each other, for about 20 years and that some clients still did not
 implement them. Others described roots that devices must still use to
-verify firmware about 20 to 30 years after installation (<a href="#roots" class="auto internal xref">Section 3.2</a>).
-David Benjamin's paper argues that a migration is not complete until
-clients stop accepting classical roots <span>[<a href="#PAPER-S46" class="cite xref">PAPER-S46</a>]</span>, and participants
-warned that a verifier trusting both classical and post-quantum roots
-remains open to downgrade by an attacker able to forge classical
-signatures. Third, several proposed approaches do more than swap a
-classical signature algorithm for a post-quantum one, and each of them
-comes with costs. Fourth, diverging regulatory requirements and
-technical constraints are driving different approaches to post-quantum
-authentication.<a href="#section-1-11" class="pilcrow">¶</a></p>
+verify firmware about 20 to 30 years after installation (<a href="#roots" class="auto internal xref">Section 3.2</a>). A
+paper by David Benjamin of Google argues that a migration is not
+complete until clients stop accepting classical roots <span>[<a href="#PAPER-S46" class="cite xref">PAPER-S46</a>]</span>, and
+participants warned that a verifier trusting both classical and
+post-quantum roots remains open to downgrade by an attacker able to
+forge classical signatures. Third, several proposed approaches do more
+than swap a classical signature algorithm for a post-quantum one, and
+each of them comes with costs. Fourth, diverging regulatory requirements
+and technical constraints are driving different approaches to
+post-quantum authentication.<a href="#section-1-11" class="pilcrow">¶</a></p>
 <p id="section-1-12"><a href="#themes" class="auto internal xref">Section 3</a> reports the obstacles that deployments encountered
 (<a href="#stops" class="auto internal xref">Section 3.1</a>), what has to change first (<a href="#roots" class="auto internal xref">Section 3.2</a>), four examples of
 making post-quantum signatures fit into existing systems and the
@@ -1627,9 +1628,9 @@ two post-quantum algorithms, which these terms do not cover
           <dd style="margin-left: 1.5em" id="section-1.3-1.22">
             <p id="section-1.3-1.22.1">A certificate design under development in the IETF PLANTS working
 group <span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>, described here as it
-stood in October 2026. The issuing CA logs a batch of certificate
-contents, with each public key replaced by its hash, and signs the
-head of the resulting tree.<a href="#section-1.3-1.22.1" class="pilcrow">¶</a></p>
+stood in October 2026. The issuing CA adds each certificate's contents
+to an issuance log, with the public key replaced by its hash, and
+signs checkpoints of that log.<a href="#section-1.3-1.22.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-1.3-1.23">Landmark and standalone certificate</dt>
@@ -1644,9 +1645,10 @@ is what makes these certificates small. A certificate in that form is
 called landmark-relative, and it is usable only with a relying party
 that has the up-to-date predistributed log information
 <span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>. A standalone certificate
-carries the CA signature and the cosignatures that relying-party
-policy requires, and is the fallback when the relying party has no
-usable landmark.<a href="#section-1.3-1.24.1" class="pilcrow">¶</a></p>
+carries the certificate data, public key, and an inclusion proof, with
+the CA signature and the cosignatures that relying-party policy
+requires, and is the fallback when the relying party has no usable
+landmark.<a href="#section-1.3-1.24.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-1.3-1.25">Enrollment protocols</dt>
@@ -2110,7 +2112,8 @@ that each CA maintains, an inclusion proof in each certificate, and log
 information predistributed to relying parties through an update channel
 <span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>. One CA signature covers a
 batch of certificates, and a relying party that already holds a recent
-landmark can accept a certificate without that signature.<a href="#section-3.3.1-1" class="pilcrow">¶</a></p>
+landmark can accept a certificate without the CA and cosigner
+signatures.<a href="#section-3.3.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.3.1-2">Aaron Gable of Let's Encrypt said Internet-scale deployment is
 manageable: the design needs few signatures per second, cheap hashes,
 and tens of gigabytes of storage per day. The log, though, needs a
@@ -2747,15 +2750,17 @@ reported missing monitoring tools for private MTC deployments.<a href="#section-
 certificate, but a second, smaller certificate can be produced hours
 later using a landmark. A panelist knew of no enrollment protocol that
 handled that sequence: ACME can tell a client to try later but does not
-handle more than one certificate. The panelist added that batching may
-make issuance take about 1.2 seconds instead of 0.4, which breaks
-one-second timeouts. The MTC draft proposes an ACME extension under
-which the server links the landmark-relative certificate from the
-standalone certificate's response and serves it once it is ready
-<span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
+handle more than one certificate. The MTC draft proposes an ACME
+extension under which the server links the landmark-relative certificate
+from the standalone certificate's response and serves it once it is
+ready <span>[<a href="#I-D.ietf-plants-merkle-tree-certs-07" class="cite xref">I-D.ietf-plants-merkle-tree-certs-07</a>]</span>. The panelist added that
+batching may make issuance take about 1.2 seconds instead of 0.4, which
+breaks one-second timeouts.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
 <p id="section-4.5-4">When a participant said SCEP remained a common enterprise enrollment
 path, the reply was that SCEP cannot move to post-quantum algorithms
-because its encryption assumes RSA keys.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
+because its encryption assumes RSA keys. The SCEP specification
+<span>[<a href="#RFC8894" class="cite xref">RFC8894</a>]</span> defines password-based encryption for a recipient whose key
+cannot encrypt, such as an ECDSA key.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
 <p id="section-4.5-5">David Benjamin described delivery of more than one certificate through
 CA enrollment, ACME clients, configuration layers, serving software, and
 TLS libraries, a pipeline he called under-invested.<a href="#section-4.5-5" class="pilcrow">¶</a></p>
@@ -2800,7 +2805,8 @@ landmark delivery.<a href="#section-4.5-10.2.1" class="pilcrow">¶</a></p>
           <li class="normal" id="section-4.5-10.3">
             <p id="section-4.5-10.3.1">A panelist knew of no enrollment protocol that handled one request
 yielding a standalone certificate and a later, smaller
-landmark-relative certificate.<a href="#section-4.5-10.3.1" class="pilcrow">¶</a></p>
+landmark-relative certificate. The MTC draft proposes an ACME
+extension for it.<a href="#section-4.5-10.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.5-10.4">
             <p id="section-4.5-10.4.1">Dukhovni noted that landmarks help where a relying party such as a
@@ -3050,13 +3056,13 @@ invalidates the composite under regulation.<a href="#section-4.7-17.4.1" class="
 </div>
 <div id="conclusions">
 <section id="section-5">
-      <h2 id="name-summary-of-statements">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-summary-of-statements" class="section-name selfRef">Summary of Statements</a>
+      <h2 id="name-summary-of-statements-and-o">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-summary-of-statements-and-o" class="section-name selfRef">Summary of Statements and Open Disagreements</a>
       </h2>
 <p id="section-5-1">The statements below were selected from the workshop record and arranged
-in four lists, each statement ending with the section that carries its
-evidence. None was put to a vote, and none is a consensus or an IAB
-position.<a href="#section-5-1" class="pilcrow">¶</a></p>
+in four lists, each statement ending with the section or sections that
+carry its evidence. None was put to a vote, and none is a consensus or
+an IAB position.<a href="#section-5-1" class="pilcrow">¶</a></p>
 <div id="c-general">
 <section id="section-5.1">
         <h3 id="name-general-statements">
@@ -3383,13 +3389,9 @@ older one both lack it (<a href="#area-identity" class="auto internal xref">Sect
 helps only if something other than the card's classical signature
 authenticates the issuance date, because anyone who can forge that
 signature can also forge an earlier date.<a href="#section-7-1" class="pilcrow">¶</a></p>
-<p id="section-7-2"><a href="#area-mtc" class="auto internal xref">Section 4.5</a> records the reply that SCEP cannot move to post-quantum
-algorithms because its encryption assumes RSA keys. The SCEP
-specification <span>[<a href="#RFC8894" class="cite xref">RFC8894</a>]</span> defines password-based encryption for a
-recipient whose key cannot encrypt, such as an ECDSA key.<a href="#section-7-2" class="pilcrow">¶</a></p>
-<p id="section-7-3">Every figure and estimate in this report is as a participant or a paper
+<p id="section-7-2">Every figure and estimate in this report is as a participant or a paper
 reported it. The workshop did not verify them, and it did not assess the
-security of ML-DSA, SLH-DSA, or any combiner.<a href="#section-7-3" class="pilcrow">¶</a></p>
+security of ML-DSA, SLH-DSA, or any combiner.<a href="#section-7-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana-considerations">
