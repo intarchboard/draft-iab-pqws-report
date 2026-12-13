@@ -26,6 +26,7 @@ author:
     email: nicholas.sullivan+ietf@gmail.com
  -
     fullname: Yaroslav Rosomakho
+    organization: Zscaler
     email: yaroslavros@gmail.com
 
 normative:
@@ -117,7 +118,6 @@ informative:
       org: Google/Chrome
     date: 2026-10-12
   RFC5011:
-  RFC4210:
   RFC10073:
   ANNOUNCE:
     title: "IAB Workshop on Accelerating the Deployment of Post-Quantum Authentication (pqws)"
@@ -482,7 +482,7 @@ not assess either algorithm's security.
 
 Participants and papers reported deployment obstacles including FIPS
 140-3 validation delays, bans on exporting or cloning stateful private
-keys, Public-Key Cryptography Standards #11 (PKCS#11) without
+keys, Public Key Cryptography Standards #11 (PKCS#11) without
 post-quantum support, incompatible private-key formats, handshakes that
 exceeded TCP's initial congestion window, too little device memory to
 hold and verify certificate chains, and package clients needing upgrades
@@ -597,7 +597,7 @@ Stateful hash-based signatures
   carries signing state that must never be reused.
 
 Hardware security module (HSM) and PKCS#11
-: An HSM holds signing keys in hardware. Public-Key Cryptography
+: An HSM holds signing keys in hardware. Public Key Cryptography
   Standards #11 (PKCS#11) is the interface standard maintained by the
   Organization for the Advancement of Structured Information Standards
   (OASIS). Applications use it to access those keys.
@@ -1756,10 +1756,10 @@ post-quantum enterprise PKI in production.
 
 John Gray said Entrust had supported classical root rollover for about
 20 years, using the old-with-new and new-with-old link certificates of
-the Certificate Management Protocol {{RFC4210}} (since obsoleted by
-{{RFC9810}}), but participants expected parallel classical and
-post-quantum hierarchies for years, because clients updated unevenly and
-did not all implement rollover ({{roots-rollover}}).
+the Certificate Management Protocol {{RFC9810}}, but participants
+expected parallel classical and post-quantum hierarchies for years,
+because clients updated unevenly and did not all implement rollover
+({{roots-rollover}}).
 
 Where TLS stacks lacked ML-DSA, Entrust carried post-quantum client
 authentication inside classical TLS, and Gray said that with the
