@@ -464,9 +464,10 @@ concerned deployment and operations rather than the specifications
 themselves. Among the exceptions that concerned a specification, a
 panelist knew of no enrollment protocol that returns a second
 certificate for the same request at a later time, which Merkle Tree
-Certificates with landmarks need ({{area-mtc}}), and {{RFC9881}} allows
-three ML-DSA private-key formats, a choice that some participants
-considered too late to reopen ({{area-embedded}}).
+Certificates with landmarks need and which the MTC draft proposes as an
+ACME extension ({{area-mtc}}), and {{RFC9881}} allows three ML-DSA
+private-key formats, a choice that some participants considered too late
+to reopen ({{area-embedded}}).
 
 No participant reported a security issue in the implementations of
 ML-DSA or SLH-DSA, and Ericsson's paper calls the two algorithms the
@@ -499,16 +500,16 @@ longest to update. John Gray said Entrust had supported replacing a root
 using link certificates, in which the old root and the new root sign
 each other, for about 20 years and that some clients still did not
 implement them. Others described roots that devices must still use to
-verify firmware about 20 to 30 years after installation ({{roots}}).
-David Benjamin's paper argues that a migration is not complete until
-clients stop accepting classical roots {{PAPER-S46}}, and participants
-warned that a verifier trusting both classical and post-quantum roots
-remains open to downgrade by an attacker able to forge classical
-signatures. Third, several proposed approaches do more than swap a
-classical signature algorithm for a post-quantum one, and each of them
-comes with costs. Fourth, diverging regulatory requirements and
-technical constraints are driving different approaches to post-quantum
-authentication.
+verify firmware about 20 to 30 years after installation ({{roots}}). A
+paper by David Benjamin of Google argues that a migration is not
+complete until clients stop accepting classical roots {{PAPER-S46}}, and
+participants warned that a verifier trusting both classical and
+post-quantum roots remains open to downgrade by an attacker able to
+forge classical signatures. Third, several proposed approaches do more
+than swap a classical signature algorithm for a post-quantum one, and
+each of them comes with costs. Fourth, diverging regulatory requirements
+and technical constraints are driving different approaches to
+post-quantum authentication.
 
 {{themes}} reports the obstacles that deployments encountered
 ({{stops}}), what has to change first ({{roots}}), four examples of
@@ -634,9 +635,9 @@ Hybrid and composite
 Merkle Tree Certificate (MTC)
 : A certificate design under development in the IETF PLANTS working
   group {{I-D.ietf-plants-merkle-tree-certs-07}}, described here as it
-  stood in October 2026. The issuing CA logs a batch of certificate
-  contents, with each public key replaced by its hash, and signs the
-  head of the resulting tree.
+  stood in October 2026. The issuing CA adds each certificate's contents
+  to an issuance log, with the public key replaced by its hash, and
+  signs checkpoints of that log.
 
 Landmark and standalone certificate
 : A landmark is a point in a CA's issuance log that the CA allocates
@@ -649,9 +650,10 @@ Landmark and standalone certificate
   called landmark-relative, and it is usable only with a relying party
   that has the up-to-date predistributed log information
   {{I-D.ietf-plants-merkle-tree-certs-07}}. A standalone certificate
-  carries the CA signature and the cosignatures that relying-party
-  policy requires, and is the fallback when the relying party has no
-  usable landmark.
+  carries the certificate data, public key, and an inclusion proof, with
+  the CA signature and the cosignatures that relying-party policy
+  requires, and is the fallback when the relying party has no usable
+  landmark.
 
 Enrollment protocols
 : The protocols through which a subscriber obtains a certificate from a
@@ -1067,7 +1069,8 @@ that each CA maintains, an inclusion proof in each certificate, and log
 information predistributed to relying parties through an update channel
 {{I-D.ietf-plants-merkle-tree-certs-07}}. One CA signature covers a
 batch of certificates, and a relying party that already holds a recent
-landmark can accept a certificate without that signature.
+landmark can accept a certificate without the CA and cosigner
+signatures.
 
 Aaron Gable of Let's Encrypt said Internet-scale deployment is
 manageable: the design needs few signatures per second, cheap hashes,
@@ -1595,16 +1598,18 @@ Enrollment protocols usually assume one request produces one
 certificate, but a second, smaller certificate can be produced hours
 later using a landmark. A panelist knew of no enrollment protocol that
 handled that sequence: ACME can tell a client to try later but does not
-handle more than one certificate. The panelist added that batching may
-make issuance take about 1.2 seconds instead of 0.4, which breaks
-one-second timeouts. The MTC draft proposes an ACME extension under
-which the server links the landmark-relative certificate from the
-standalone certificate's response and serves it once it is ready
-{{I-D.ietf-plants-merkle-tree-certs-07}}.
+handle more than one certificate. The MTC draft proposes an ACME
+extension under which the server links the landmark-relative certificate
+from the standalone certificate's response and serves it once it is
+ready {{I-D.ietf-plants-merkle-tree-certs-07}}. The panelist added that
+batching may make issuance take about 1.2 seconds instead of 0.4, which
+breaks one-second timeouts.
 
 When a participant said SCEP remained a common enterprise enrollment
 path, the reply was that SCEP cannot move to post-quantum algorithms
-because its encryption assumes RSA keys.
+because its encryption assumes RSA keys. The SCEP specification
+{{RFC8894}} defines password-based encryption for a recipient whose key
+cannot encrypt, such as an ECDSA key.
 
 David Benjamin described delivery of more than one certificate through
 CA enrollment, ACME clients, configuration layers, serving software, and
@@ -1649,7 +1654,8 @@ WebTrust lists four allowed algorithms, none of them post-quantum.
   landmark delivery.
 - A panelist knew of no enrollment protocol that handled one request
   yielding a standalone certificate and a later, smaller
-  landmark-relative certificate.
+  landmark-relative certificate. The MTC draft proposes an ACME
+  extension for it.
 - Dukhovni noted that landmarks help where a relying party such as a
   browser reuses them across connections, adding that MTC is unnecessary
   when neither landmark optimization nor transparency is needed.
@@ -1886,12 +1892,12 @@ different issuing CAs.
   trust decision, and left open whether deprecating one component
   invalidates the composite under regulation.
 
-# Summary of Statements {#conclusions}
+# Summary of Statements and Open Disagreements {#conclusions}
 
 The statements below were selected from the workshop record and arranged
-in four lists, each statement ending with the section that carries its
-evidence. None was put to a vote, and none is a consensus or an IAB
-position.
+in four lists, each statement ending with the section or sections that
+carry its evidence. None was put to a vote, and none is a consensus or
+an IAB position.
 
 ## General Statements {#c-general}
 
@@ -2130,11 +2136,6 @@ older one both lack it ({{area-identity}}). An issuance-date cutoff
 helps only if something other than the card's classical signature
 authenticates the issuance date, because anyone who can forge that
 signature can also forge an earlier date.
-
-{{area-mtc}} records the reply that SCEP cannot move to post-quantum
-algorithms because its encryption assumes RSA keys. The SCEP
-specification {{RFC8894}} defines password-based encryption for a
-recipient whose key cannot encrypt, such as an ECDSA key.
 
 Every figure and estimate in this report is as a participant or a paper
 reported it. The workshop did not verify them, and it did not assess the
