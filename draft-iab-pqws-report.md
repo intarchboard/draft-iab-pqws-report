@@ -22,7 +22,8 @@ venue:
 author:
  -
     fullname: Nick Sullivan
-    email: nicholas.sullivan@gmail.com
+    organization: Cryptography Consulting LLC
+    email: nicholas.sullivan+ietf@gmail.com
  -
     fullname: Yaroslav Rosomakho
     email: yaroslavros@gmail.com
@@ -411,7 +412,7 @@ post-quantum authentication as the harder half of the transition
 {{ANNOUNCE}}. A client and a server can negotiate post-quantum key
 establishment whenever both are ready. In contrast to confidentiality,
 which is usually between peers, authentication has more participants:
-the work is spread across certificates, public-key infrastructure,
+the work is spread across certificates, public key infrastructure,
 hardware that holds keys, identity tokens, and firmware and software
 signing, with some signatures validated offline or years later
 {{ANNOUNCE}}. Certificate authorities, hardware vendors, identity
@@ -565,7 +566,7 @@ organization.
 ## Terminology {#terminology}
 
 Classical and post-quantum
-: Classical refers here to widely used public-key algorithms, such as
+: Classical refers here to widely used public key algorithms, such as
   RSA and the Elliptic Curve Digital Signature Algorithm (ECDSA), that a
   large enough quantum computer could break. {{RFC9794}} calls them
   traditional algorithms and accepts classical as another name.
