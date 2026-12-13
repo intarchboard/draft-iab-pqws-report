@@ -5,7 +5,7 @@
 Internet Architecture Board                                  N. Sullivan
 Internet-Draft                                                          
 Intended status: Informational                              Y. Rosomakho
-Expires: 13 June 2027                                   10 December 2026
+Expires: 16 June 2027                                   13 December 2026
 
 
   Report from the IAB Workshop on Accelerating the Deployment of Post-
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 13 June 2027.
+   This Internet-Draft will expire on 16 June 2027.
 
 Copyright Notice
 
@@ -107,7 +107,7 @@ Table of Contents
      4.5.  Merkle Tree Certificates
      4.6.  Web TLS
      4.7.  Enterprise PKI and Root Migration
-   5.  Conclusions
+   5.  Summary of Statements
      5.1.  General Statements
      5.2.  Specific Statements about Techniques
      5.3.  Problem Statements and Concerns
@@ -259,9 +259,9 @@ Table of Contents
    trade-offs of doing so (Section 3.3), and where requirements diverge
    (Section 3.4).  Section 4 says what stage each deployment area had
    reached and which obstacles it encountered.  Section 5 lists
-   statements that the authors selected from the workshop record and the
-   points on which participants did not agree.  Section 6 records what
-   participants proposed to do next and what some advised against.
+   statements selected from the workshop record and the points on which
+   participants did not agree.  Section 6 records what participants
+   proposed to do next and what some advised against.
 
    A reader new to post-quantum cryptography can start with the
    terminology in Section 1.3 and the four subsections of Section 3,
@@ -1784,12 +1784,12 @@ Table of Contents
       CA trust decision, and left open whether deprecating one component
       invalidates the composite under regulation.
 
-5.  Conclusions
+5.  Summary of Statements
 
-   The authors selected the statements below from the workshop record
-   and arranged them in four lists, each statement ending with the
-   section that carries its evidence.  None was put to a vote, and none
-   is a consensus or an IAB position.
+   The statements below were selected from the workshop record and
+   arranged in four lists, each statement ending with the section that
+   carries its evidence.  None was put to a vote, and none is a
+   consensus or an IAB position.
 
 5.1.  General Statements
 
